@@ -1,0 +1,3108 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Internal admin API for ODZ platform operations",
+        "title": "ODZ Admin API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "Admin API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "admin-support@swagger.io"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+    },
+    "basePath": "/admin/v1",
+    "paths": {
+        "/auth/login": {
+            "post": {
+                "description": "It verifies admin email and password, then sends an email OTP for second-factor login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Authentication"
+                ],
+                "summary": "Request admin login code",
+                "parameters": [
+                    {
+                        "description": "Admin login payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/auth.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/auth.LoginChallengeEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/login/verify": {
+            "post": {
+                "description": "It verifies the admin email OTP and returns an access token plus refresh token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Authentication"
+                ],
+                "summary": "Verify admin login code",
+                "parameters": [
+                    {
+                        "description": "Admin login verification payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/auth.VerifyLoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/auth.AuthResponseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "description": "It revokes the admin refresh session represented by the supplied refresh token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Authentication"
+                ],
+                "summary": "Log out of current admin session",
+                "parameters": [
+                    {
+                        "description": "Admin logout payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/auth.LogoutRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/auth.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/logout-all": {
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It revokes all active sessions for the authenticated admin",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Authentication"
+                ],
+                "summary": "Log out of all admin sessions",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/auth.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/me": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the currently authenticated admin bootstrap state from the access token context",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Authentication"
+                ],
+                "summary": "Get current authenticated admin",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/auth.AdminMeEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/refresh": {
+            "post": {
+                "description": "It exchanges a valid admin refresh token for a new access token and rotated refresh token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Authentication"
+                ],
+                "summary": "Refresh admin access token",
+                "parameters": [
+                    {
+                        "description": "Admin refresh token payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/auth.RefreshRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/auth.AuthResponseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns betslips for internal admin settlement operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Betslips"
+                ],
+                "summary": "List betslips",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by title, description, tipster, or bookmaker",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by betslip status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by result status",
+                        "name": "result_status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of betslips to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of betslips to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/betslips.BetslipListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one betslip with its settlement details for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Betslips"
+                ],
+                "summary": "Get betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}/legs/{legID}/settlement": {
+            "patch": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It settles a single betslip leg and derives the parent betslip result automatically",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Betslips"
+                ],
+                "summary": "Settle betslip leg",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Leg ID",
+                        "name": "legID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Leg settlement payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/betslips.SettleLegRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/bookmakers": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns bookmakers for internal admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Bookmakers"
+                ],
+                "summary": "List bookmakers",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by name or code",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter by active status",
+                        "name": "is_active",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of bookmakers to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of bookmakers to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.BookmakerListEnvelope"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates a bookmaker in the internal catalog",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Bookmakers"
+                ],
+                "summary": "Create bookmaker",
+                "parameters": [
+                    {
+                        "description": "Create bookmaker payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.CreateBookmakerRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.BookmakerEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/bookmakers/{bookmakerID}": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns a single bookmaker for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Bookmakers"
+                ],
+                "summary": "Get bookmaker",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bookmaker ID",
+                        "name": "bookmakerID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.BookmakerEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It deletes a bookmaker from the internal catalog",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Bookmakers"
+                ],
+                "summary": "Delete bookmaker",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bookmaker ID",
+                        "name": "bookmakerID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.MessageEnvelope"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates a bookmaker in the internal catalog",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Bookmakers"
+                ],
+                "summary": "Update bookmaker",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Bookmaker ID",
+                        "name": "bookmakerID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update bookmaker payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.UpdateBookmakerRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/bookmakers.BookmakerEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/finance/summary": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns platform-wide financial reporting totals for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Finance"
+                ],
+                "summary": "Get finance summary",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Start timestamp in RFC3339 format",
+                        "name": "from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "End timestamp in RFC3339 format",
+                        "name": "to",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/finance.SummaryEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/finance/top-tipsters": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns tipsters ranked by tipster earnings for admin finance reporting",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Finance"
+                ],
+                "summary": "List top earning tipsters",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Start timestamp in RFC3339 format",
+                        "name": "from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "End timestamp in RFC3339 format",
+                        "name": "to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of tipsters to return",
+                        "name": "limit",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/finance.TopTipstersEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchase-requests": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns payment request records for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Payments"
+                ],
+                "summary": "List purchase requests",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search username, phone, email, betslip title, provider reference, or provider transaction ID",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by request status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by user ID",
+                        "name": "user_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by betslip ID",
+                        "name": "betslip_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by exact provider reference",
+                        "name": "provider_reference",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter requested_at from RFC3339 timestamp",
+                        "name": "requested_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter requested_at to RFC3339 timestamp",
+                        "name": "requested_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of records to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of records to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/payments.PurchaseRequestListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchase-requests/{purchaseRequestID}": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one payment request with reconciliation details",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Payments"
+                ],
+                "summary": "Get purchase request",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Purchase request ID",
+                        "name": "purchaseRequestID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/payments.PurchaseRequestEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchase-requests/{purchaseRequestID}/reconcile": {
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It manually asks the provider for the latest status of one payment request",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Payments"
+                ],
+                "summary": "Reconcile purchase request",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Purchase request ID",
+                        "name": "purchaseRequestID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/payments.ReconciliationEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchases": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns successful betslip purchases for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Payments"
+                ],
+                "summary": "List purchases",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search username, phone, email, or betslip title",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by user ID",
+                        "name": "user_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by betslip ID",
+                        "name": "betslip_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter purchased_at from RFC3339 timestamp",
+                        "name": "purchased_from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter purchased_at to RFC3339 timestamp",
+                        "name": "purchased_to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of records to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of records to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/payments.PurchaseListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchases/{purchaseID}": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one successful purchase for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Payments"
+                ],
+                "summary": "Get purchase",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Purchase ID",
+                        "name": "purchaseID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/payments.PurchaseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipster-payouts/{payoutID}/cancel": {
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It cancels a pending payout and returns its earnings to available",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Cancel tipster payout",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Payout ID",
+                        "name": "payoutID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.PayoutEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipster-payouts/{payoutID}/paid": {
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It manually marks a pending payout as paid and moves its earnings to paid",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Mark tipster payout paid",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Payout ID",
+                        "name": "payoutID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.PayoutEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns tipster profiles for internal admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "List tipsters",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by display name, category, username, phone, or email",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of tipsters to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of tipsters to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.TipsterListEnvelope"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates an issued tipster profile for an existing user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Issue tipster profile",
+                "parameters": [
+                    {
+                        "description": "Tipster issuance payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.CreateTipsterRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.TipsterEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/{userID}": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns a single tipster profile for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Get tipster profile",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.TipsterEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It revokes tipster capability without deleting the underlying user account",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Revoke tipster profile",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.TipsterEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/{userID}/earnings": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns internal earning balance totals for one tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Get tipster earnings summary",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.EarningSummaryEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/{userID}/earnings/entries": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns immutable earning ledger entries for one tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "List tipster earnings",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of earnings to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of earnings to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.EarningListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/{userID}/payouts": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns payout batches for one tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "List tipster payouts",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of payouts to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of payouts to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.PayoutListEnvelope"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It groups all available earnings for a tipster into a pending payout batch",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Create tipster payout",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.PayoutEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/{userID}/status": {
+            "patch": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates the status of an issued tipster profile",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Tipsters"
+                ],
+                "summary": "Update tipster status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Tipster status payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.UpdateTipsterStatusRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/tipsters.TipsterEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/users": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns public product users for internal admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Users"
+                ],
+                "summary": "List users",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by username, phone, or email",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of users to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of users to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/users.UserListEnvelope"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates a public product user account for internal admin operations",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Users"
+                ],
+                "summary": "Create user",
+                "parameters": [
+                    {
+                        "description": "Create user payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/users.CreateUserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/users.UserEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/{userID}": {
+            "get": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns a single public product user for admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Users"
+                ],
+                "summary": "Get user",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/users.UserEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It deletes a public product user for internal admin operations",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Users"
+                ],
+                "summary": "Delete user",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/users.MessageEnvelope"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "AdminApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates a public product user for internal admin operations",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin Users"
+                ],
+                "summary": "Update user",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update user payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/users.UpdateUserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/users.UserEnvelope"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "auth.AdminMeEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/auth.AdminMeResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.AdminMeResponse": {
+            "type": "object",
+            "properties": {
+                "access_token_expires_at": {
+                    "type": "string"
+                },
+                "access_token_issued_at": {
+                    "type": "string"
+                },
+                "admin": {
+                    "$ref": "#/definitions/auth.AuthenticatedAdmin"
+                },
+                "authenticated": {
+                    "type": "boolean"
+                },
+                "session_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.AuthResponse": {
+            "type": "object",
+            "properties": {
+                "access_token": {
+                    "type": "string"
+                },
+                "access_token_expires_at": {
+                    "type": "string"
+                },
+                "admin": {
+                    "$ref": "#/definitions/auth.AuthenticatedAdmin"
+                },
+                "refresh_token": {
+                    "type": "string"
+                },
+                "refresh_token_expires_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.AuthResponseEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/auth.AuthResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.AuthenticatedAdmin": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.LoginChallengeEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/auth.LoginChallengeResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.LoginChallengeResponse": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.LoginRequest": {
+            "type": "object",
+            "required": [
+                "email",
+                "password"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "password": {
+                    "type": "string",
+                    "maxLength": 72,
+                    "minLength": 8
+                }
+            }
+        },
+        "auth.LogoutRequest": {
+            "type": "object",
+            "required": [
+                "refresh_token"
+            ],
+            "properties": {
+                "refresh_token": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.MessageEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/auth.MessageResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.RefreshRequest": {
+            "type": "object",
+            "required": [
+                "refresh_token"
+            ],
+            "properties": {
+                "refresh_token": {
+                    "type": "string"
+                }
+            }
+        },
+        "auth.VerifyLoginRequest": {
+            "type": "object",
+            "required": [
+                "code",
+                "email"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string",
+                    "maxLength": 255
+                }
+            }
+        },
+        "betslips.BetslipEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/betslips.BetslipResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "betslips.BetslipListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/betslips.BetslipListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "betslips.BetslipListResponse": {
+            "type": "object",
+            "properties": {
+                "betslips": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/betslips.BetslipResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/betslips.Pagination"
+                }
+            }
+        },
+        "betslips.BetslipResponse": {
+            "type": "object",
+            "properties": {
+                "bookmaker": {
+                    "$ref": "#/definitions/betslips.BookmakerSummaryResponse"
+                },
+                "bookmaker_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "legs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/betslips.LegResponse"
+                    }
+                },
+                "published_at": {
+                    "type": "string"
+                },
+                "result_status": {
+                    "type": "string"
+                },
+                "risk_level": {
+                    "type": "string"
+                },
+                "settled_at": {
+                    "type": "string"
+                },
+                "settled_by_admin_id": {
+                    "type": "string"
+                },
+                "sport": {
+                    "type": "string"
+                },
+                "stake_price": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster": {
+                    "$ref": "#/definitions/betslips.TipsterSummaryResponse"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "total_odds": {
+                    "type": "number"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "betslips.BookmakerSummaryResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "betslips.LegResponse": {
+            "type": "object",
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "event_name": {
+                    "type": "string"
+                },
+                "event_starts_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "market_type": {
+                    "type": "string"
+                },
+                "odds": {
+                    "type": "number"
+                },
+                "position": {
+                    "type": "integer"
+                },
+                "result_status": {
+                    "type": "string"
+                },
+                "selection": {
+                    "type": "string"
+                },
+                "settled_at": {
+                    "type": "string"
+                },
+                "settled_by_admin_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "betslips.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "betslips.ResultStatus": {
+            "type": "string",
+            "enum": [
+                "pending",
+                "won",
+                "lost",
+                "void"
+            ],
+            "x-enum-varnames": [
+                "ResultPending",
+                "ResultWon",
+                "ResultLost",
+                "ResultVoid"
+            ]
+        },
+        "betslips.SettleLegRequest": {
+            "type": "object",
+            "required": [
+                "result_status"
+            ],
+            "properties": {
+                "result_status": {
+                    "enum": [
+                        "pending",
+                        "won",
+                        "lost",
+                        "void"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/betslips.ResultStatus"
+                        }
+                    ]
+                }
+            }
+        },
+        "betslips.TipsterSummaryResponse": {
+            "type": "object",
+            "properties": {
+                "display_name": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.BookmakerEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookmakers.BookmakerResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.BookmakerListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookmakers.BookmakerListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.BookmakerListResponse": {
+            "type": "object",
+            "properties": {
+                "bookmakers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/bookmakers.BookmakerResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/bookmakers.Pagination"
+                }
+            }
+        },
+        "bookmakers.BookmakerResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_active": {
+                    "type": "boolean"
+                },
+                "logo_url": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "website_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.CreateBookmakerRequest": {
+            "type": "object",
+            "required": [
+                "code",
+                "name"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "maxLength": 50
+                },
+                "is_active": {
+                    "type": "boolean"
+                },
+                "logo_url": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "website_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.MessageEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/bookmakers.MessageResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "bookmakers.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "bookmakers.UpdateBookmakerRequest": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "maxLength": 50
+                },
+                "is_active": {
+                    "type": "boolean"
+                },
+                "logo_url": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "website_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "finance.SummaryEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/finance.SummaryResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "finance.SummaryResponse": {
+            "type": "object",
+            "properties": {
+                "available_balance": {
+                    "type": "number"
+                },
+                "earning_entry_count": {
+                    "type": "integer"
+                },
+                "gross_sales": {
+                    "type": "number"
+                },
+                "paid_payout_amount": {
+                    "type": "number"
+                },
+                "paid_payout_count": {
+                    "type": "integer"
+                },
+                "pending_payout_amount": {
+                    "type": "number"
+                },
+                "pending_payout_count": {
+                    "type": "integer"
+                },
+                "platform_fees": {
+                    "type": "number"
+                },
+                "purchase_count": {
+                    "type": "integer"
+                },
+                "reversed_amount": {
+                    "type": "number"
+                },
+                "tipster_earnings": {
+                    "type": "number"
+                }
+            }
+        },
+        "finance.TopTipsterResponse": {
+            "type": "object",
+            "properties": {
+                "available_balance": {
+                    "type": "number"
+                },
+                "betslip_win_rate": {
+                    "type": "number"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "gross_sales": {
+                    "type": "number"
+                },
+                "lost_betslips": {
+                    "type": "integer"
+                },
+                "paid_amount": {
+                    "type": "number"
+                },
+                "pending_payout_amount": {
+                    "type": "number"
+                },
+                "platform_fees": {
+                    "type": "number"
+                },
+                "purchase_count": {
+                    "type": "integer"
+                },
+                "settled_betslips": {
+                    "type": "integer"
+                },
+                "tipster_earnings": {
+                    "type": "number"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                },
+                "void_betslips": {
+                    "type": "integer"
+                },
+                "won_betslips": {
+                    "type": "integer"
+                }
+            }
+        },
+        "finance.TopTipstersEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/finance.TopTipstersResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "finance.TopTipstersResponse": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "tipsters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/finance.TopTipsterResponse"
+                    }
+                }
+            }
+        },
+        "payments.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "payments.PurchaseEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/payments.PurchaseResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.PurchaseListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/payments.PurchaseListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.PurchaseListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/payments.Pagination"
+                },
+                "purchases": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/payments.PurchaseResponse"
+                    }
+                }
+            }
+        },
+        "payments.PurchaseRequestEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/payments.PurchaseRequestResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.PurchaseRequestListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/payments.PurchaseRequestListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.PurchaseRequestListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/payments.Pagination"
+                },
+                "purchase_requests": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/payments.PurchaseRequestResponse"
+                    }
+                }
+            }
+        },
+        "payments.PurchaseRequestResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "betslip_id": {
+                    "type": "string"
+                },
+                "betslip_title": {
+                    "type": "string"
+                },
+                "confirmed_at": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "failed_at": {
+                    "type": "string"
+                },
+                "failure_reason": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "last_reconciled_at": {
+                    "type": "string"
+                },
+                "mno": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "provider_reference": {
+                    "type": "string"
+                },
+                "provider_transaction_id": {
+                    "type": "string"
+                },
+                "reconciliation_attempts": {
+                    "type": "integer"
+                },
+                "reconciliation_error": {
+                    "type": "string"
+                },
+                "requested_at": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_email": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "user_phone": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.PurchaseResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "betslip_id": {
+                    "type": "string"
+                },
+                "betslip_title": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "purchase_request_id": {
+                    "type": "string"
+                },
+                "purchased_at": {
+                    "type": "string"
+                },
+                "user_email": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "user_phone": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.ReconciliationEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/payments.ReconciliationResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "payments.ReconciliationResponse": {
+            "type": "object",
+            "properties": {
+                "checked": {
+                    "type": "integer"
+                },
+                "confirmed": {
+                    "type": "integer"
+                },
+                "errored": {
+                    "type": "integer"
+                },
+                "failed": {
+                    "type": "integer"
+                },
+                "pending": {
+                    "type": "integer"
+                },
+                "request": {
+                    "$ref": "#/definitions/payments.PurchaseRequestResponse"
+                }
+            }
+        },
+        "tipsters.CreateTipsterRequest": {
+            "type": "object",
+            "required": [
+                "display_name",
+                "user_id"
+            ],
+            "properties": {
+                "bio": {
+                    "type": "string",
+                    "maxLength": 500
+                },
+                "category_slug": {
+                    "type": "string",
+                    "maxLength": 50
+                },
+                "display_name": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 3
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.EarningEntryResponse": {
+            "type": "object",
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "betslip_title": {
+                    "type": "string"
+                },
+                "buyer_user_id": {
+                    "type": "string"
+                },
+                "buyer_username": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "earned_at": {
+                    "type": "string"
+                },
+                "gross_amount": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "platform_fee_amount": {
+                    "type": "number"
+                },
+                "purchase_id": {
+                    "type": "string"
+                },
+                "purchase_request_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster_amount": {
+                    "type": "number"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.EarningListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/tipsters.EarningListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.EarningListResponse": {
+            "type": "object",
+            "properties": {
+                "earnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/tipsters.EarningEntryResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/tipsters.Pagination"
+                }
+            }
+        },
+        "tipsters.EarningSummaryEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/tipsters.EarningSummaryResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.EarningSummaryResponse": {
+            "type": "object",
+            "properties": {
+                "available_balance": {
+                    "type": "number"
+                },
+                "available_entries": {
+                    "type": "integer"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "paid_amount": {
+                    "type": "number"
+                },
+                "paid_entries": {
+                    "type": "integer"
+                },
+                "pending_payout_amount": {
+                    "type": "number"
+                },
+                "pending_payout_entries": {
+                    "type": "integer"
+                },
+                "platform_fees": {
+                    "type": "number"
+                },
+                "reversed_amount": {
+                    "type": "number"
+                },
+                "reversed_entries": {
+                    "type": "integer"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "total_earned": {
+                    "type": "number"
+                },
+                "total_gross": {
+                    "type": "number"
+                }
+            }
+        },
+        "tipsters.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "tipsters.PayoutEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/tipsters.PayoutResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.PayoutListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/tipsters.PayoutListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.PayoutListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/tipsters.Pagination"
+                },
+                "payouts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/tipsters.PayoutResponse"
+                    }
+                }
+            }
+        },
+        "tipsters.PayoutResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by_admin_id": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "earning_count": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "paid_at": {
+                    "type": "string"
+                },
+                "paid_by_admin_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.PerformanceResponse": {
+            "type": "object",
+            "properties": {
+                "average_odds": {
+                    "type": "number"
+                },
+                "betslip_win_rate": {
+                    "type": "number"
+                },
+                "leg_win_rate": {
+                    "type": "number"
+                },
+                "lost_betslips": {
+                    "type": "integer"
+                },
+                "lost_legs": {
+                    "type": "integer"
+                },
+                "published_betslips": {
+                    "type": "integer"
+                },
+                "recent_form": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "settled_betslips": {
+                    "type": "integer"
+                },
+                "settled_legs": {
+                    "type": "integer"
+                },
+                "total_purchases": {
+                    "type": "integer"
+                },
+                "total_revenue": {
+                    "type": "number"
+                },
+                "void_betslips": {
+                    "type": "integer"
+                },
+                "void_legs": {
+                    "type": "integer"
+                },
+                "won_betslips": {
+                    "type": "integer"
+                },
+                "won_legs": {
+                    "type": "integer"
+                }
+            }
+        },
+        "tipsters.TipsterEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/tipsters.TipsterResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.TipsterListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/tipsters.TipsterListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "tipsters.TipsterListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/tipsters.Pagination"
+                },
+                "tipsters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/tipsters.TipsterResponse"
+                    }
+                }
+            }
+        },
+        "tipsters.TipsterResponse": {
+            "type": "object",
+            "properties": {
+                "activated_at": {
+                    "type": "string"
+                },
+                "bio": {
+                    "type": "string"
+                },
+                "category_slug": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "issued_at": {
+                    "type": "string"
+                },
+                "performance": {
+                    "$ref": "#/definitions/tipsters.PerformanceResponse"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/tipsters.UserSummary"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "verified": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "tipsters.TipsterStatus": {
+            "type": "string",
+            "enum": [
+                "issued",
+                "active",
+                "suspended",
+                "revoked"
+            ],
+            "x-enum-varnames": [
+                "TipsterStatusIssued",
+                "TipsterStatusActive",
+                "TipsterStatusSuspended",
+                "TipsterStatusRevoked"
+            ]
+        },
+        "tipsters.UpdateTipsterStatusRequest": {
+            "type": "object",
+            "required": [
+                "status"
+            ],
+            "properties": {
+                "status": {
+                    "enum": [
+                        "issued",
+                        "active",
+                        "suspended",
+                        "revoked"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/tipsters.TipsterStatus"
+                        }
+                    ]
+                }
+            }
+        },
+        "tipsters.UserSummary": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "users.CreateUserRequest": {
+            "type": "object",
+            "required": [
+                "phone",
+                "username"
+            ],
+            "properties": {
+                "avatar_url": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "status": {
+                    "enum": [
+                        "pending",
+                        "active",
+                        "suspended"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/users.Status"
+                        }
+                    ]
+                },
+                "username": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "minLength": 3
+                }
+            }
+        },
+        "users.MessageEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/users.MessageResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "users.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "users.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "users.Status": {
+            "type": "string",
+            "enum": [
+                "pending",
+                "active",
+                "suspended"
+            ],
+            "x-enum-varnames": [
+                "StatusPending",
+                "StatusActive",
+                "StatusSuspended"
+            ]
+        },
+        "users.UpdateUserRequest": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "status": {
+                    "enum": [
+                        "pending",
+                        "active",
+                        "suspended"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/users.Status"
+                        }
+                    ]
+                },
+                "username": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "minLength": 3
+                }
+            }
+        },
+        "users.UserEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/users.UserResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "users.UserListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/users.UserListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "users.UserListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/users.Pagination"
+                },
+                "users": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/users.UserResponse"
+                    }
+                }
+            }
+        },
+        "users.UserResponse": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "phone_verified": {
+                    "type": "boolean"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "AdminApiKeyAuth": {
+            "description": "Enter `Bearer \u003caccess_token\u003e`. Obtain the admin access token from `/auth/login/verify` or `/auth/refresh`.",
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

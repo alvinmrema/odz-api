@@ -1,0 +1,2555 @@
+basePath: /api/v1
+definitions:
+  features_auth.AuthMeEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_auth.AuthMeResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.AuthMeResponse:
+    properties:
+      access_token_expires_at:
+        type: string
+      access_token_issued_at:
+        type: string
+      authenticated:
+        type: boolean
+      can_access_tipster_features:
+        type: boolean
+      is_tipster:
+        type: boolean
+      session_id:
+        type: string
+      tipster:
+        $ref: '#/definitions/features_auth.AuthenticatedTipster'
+      user:
+        $ref: '#/definitions/features_auth.AuthenticatedUser'
+    type: object
+  features_auth.AuthResponse:
+    properties:
+      access_token:
+        type: string
+      access_token_expires_at:
+        type: string
+      refresh_token:
+        type: string
+      refresh_token_expires_at:
+        type: string
+      user:
+        $ref: '#/definitions/features_auth.AuthenticatedUser'
+    type: object
+  features_auth.AuthResponseEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_auth.AuthResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.AuthenticatedTipster:
+    properties:
+      bio:
+        type: string
+      category_slug:
+        type: string
+      display_name:
+        type: string
+      status:
+        type: string
+      verified:
+        type: boolean
+    type: object
+  features_auth.AuthenticatedUser:
+    properties:
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      id:
+        type: string
+      phone:
+        type: string
+      phone_verified:
+        type: boolean
+      status:
+        type: string
+      username:
+        type: string
+    type: object
+  features_auth.LogoutRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  features_auth.MessageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_auth.MessageResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  features_auth.OTPPurpose:
+    enum:
+    - login
+    - signup
+    - phone_verification
+    type: string
+    x-enum-varnames:
+    - PurposeLogin
+    - PurposeSignup
+    - PurposePhoneVerification
+  features_auth.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  features_auth.RegisterRequest:
+    properties:
+      code:
+        type: string
+      phone_number:
+        type: string
+      username:
+        maxLength: 50
+        minLength: 3
+        type: string
+    required:
+    - code
+    - phone_number
+    - username
+    type: object
+  features_auth.RequestEmailVerificationEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_auth.RequestEmailVerificationResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.RequestEmailVerificationResponse:
+    properties:
+      email:
+        type: string
+      expires_at:
+        type: string
+      message:
+        type: string
+    type: object
+  features_auth.RequestOTPEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_auth.RequestOTPResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.RequestOTPRequest:
+    properties:
+      phone_number:
+        type: string
+      purpose:
+        allOf:
+        - $ref: '#/definitions/features_auth.OTPPurpose'
+        enum:
+        - login
+        - signup
+        - phone_verification
+    required:
+    - phone_number
+    - purpose
+    type: object
+  features_auth.RequestOTPResponse:
+    properties:
+      expires_at:
+        type: string
+      message:
+        type: string
+      phone_number:
+        type: string
+    type: object
+  features_auth.VerifyEmailEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_auth.VerifyEmailResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.VerifyEmailRequest:
+    properties:
+      code:
+        type: string
+    required:
+    - code
+    type: object
+  features_auth.VerifyEmailResponse:
+    properties:
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_auth.VerifyOTPRequest:
+    properties:
+      code:
+        type: string
+      phone_number:
+        type: string
+    required:
+    - code
+    - phone_number
+    type: object
+  features_betslips.BetslipEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_betslips.BetslipResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_betslips.BetslipResponse:
+    properties:
+      bookmaker_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      legs:
+        items:
+          $ref: '#/definitions/features_betslips.LegResponse'
+        type: array
+      published_at:
+        type: string
+      risk_level:
+        type: string
+      sport:
+        type: string
+      stake_price:
+        type: number
+      status:
+        type: string
+      tipster_user_id:
+        type: string
+      title:
+        type: string
+      total_odds:
+        type: number
+      updated_at:
+        type: string
+    type: object
+  features_betslips.CreateBetslipRequest:
+    properties:
+      bookmaker_id:
+        type: string
+      description:
+        maxLength: 2000
+        type: string
+      expires_at:
+        type: string
+      risk_level:
+        allOf:
+        - $ref: '#/definitions/features_betslips.RiskLevel'
+        enum:
+        - low
+        - medium
+        - high
+      sport:
+        maxLength: 50
+        type: string
+      stake_price:
+        minimum: 0
+        type: number
+      title:
+        maxLength: 150
+        minLength: 3
+        type: string
+      total_odds:
+        type: number
+    required:
+    - bookmaker_id
+    - expires_at
+    - risk_level
+    - sport
+    - title
+    - total_odds
+    type: object
+  features_betslips.CreateLegRequest:
+    properties:
+      event_name:
+        maxLength: 255
+        type: string
+      event_starts_at:
+        type: string
+      market_type:
+        maxLength: 100
+        type: string
+      odds:
+        type: number
+      position:
+        type: integer
+      selection:
+        maxLength: 255
+        type: string
+    required:
+    - event_name
+    - market_type
+    - odds
+    - position
+    - selection
+    type: object
+  features_betslips.DiscoveryBetslipResponse:
+    properties:
+      bookmaker:
+        $ref: '#/definitions/features_betslips.DiscoveryBookmakerResponse'
+      created_at:
+        type: string
+      description:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      is_expired:
+        type: boolean
+      is_locked:
+        type: boolean
+      is_purchased:
+        type: boolean
+      legs:
+        items:
+          $ref: '#/definitions/features_betslips.LegResponse'
+        type: array
+      published_at:
+        type: string
+      risk_level:
+        type: string
+      sport:
+        type: string
+      stake_price:
+        type: number
+      tipster:
+        $ref: '#/definitions/features_betslips.DiscoveryTipsterResponse'
+      title:
+        type: string
+      total_odds:
+        type: number
+    type: object
+  features_betslips.DiscoveryBookmakerResponse:
+    properties:
+      code:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  features_betslips.DiscoveryEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_betslips.DiscoveryBetslipResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_betslips.DiscoveryListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_betslips.DiscoveryListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_betslips.DiscoveryListResponse:
+    properties:
+      betslips:
+        items:
+          $ref: '#/definitions/features_betslips.DiscoveryBetslipResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/features_betslips.Pagination'
+    type: object
+  features_betslips.DiscoveryTipsterResponse:
+    properties:
+      display_name:
+        type: string
+      performance:
+        $ref: '#/definitions/features_betslips.TipsterPerformanceResponse'
+      user_id:
+        type: string
+    type: object
+  features_betslips.LegResponse:
+    properties:
+      betslip_id:
+        type: string
+      created_at:
+        type: string
+      event_name:
+        type: string
+      event_starts_at:
+        type: string
+      id:
+        type: string
+      market_type:
+        type: string
+      odds:
+        type: number
+      position:
+        type: integer
+      selection:
+        type: string
+    type: object
+  features_betslips.MessageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_betslips.MessageResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_betslips.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  features_betslips.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  features_betslips.RiskLevel:
+    enum:
+    - low
+    - medium
+    - high
+    type: string
+    x-enum-varnames:
+    - RiskLow
+    - RiskMedium
+    - RiskHigh
+  features_betslips.TipsterPerformanceResponse:
+    properties:
+      average_odds:
+        type: number
+      betslip_win_rate:
+        type: number
+      leg_win_rate:
+        type: number
+      lost_betslips:
+        type: integer
+      lost_legs:
+        type: integer
+      published_betslips:
+        type: integer
+      recent_form:
+        items:
+          type: string
+        type: array
+      settled_betslips:
+        type: integer
+      settled_legs:
+        type: integer
+      void_betslips:
+        type: integer
+      void_legs:
+        type: integer
+      won_betslips:
+        type: integer
+      won_legs:
+        type: integer
+    type: object
+  features_betslips.UpdateBetslipRequest:
+    properties:
+      bookmaker_id:
+        type: string
+      description:
+        maxLength: 2000
+        type: string
+      expires_at:
+        type: string
+      risk_level:
+        allOf:
+        - $ref: '#/definitions/features_betslips.RiskLevel'
+        enum:
+        - low
+        - medium
+        - high
+      sport:
+        maxLength: 50
+        type: string
+      stake_price:
+        minimum: 0
+        type: number
+      title:
+        maxLength: 150
+        minLength: 3
+        type: string
+      total_odds:
+        type: number
+    type: object
+  features_betslips.UpdateLegRequest:
+    properties:
+      event_name:
+        maxLength: 255
+        type: string
+      event_starts_at:
+        type: string
+      market_type:
+        maxLength: 100
+        type: string
+      odds:
+        type: number
+      position:
+        type: integer
+      selection:
+        maxLength: 255
+        type: string
+    type: object
+  features_bookmakers.BookmakerListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_bookmakers.BookmakerListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_bookmakers.BookmakerListResponse:
+    properties:
+      bookmakers:
+        items:
+          $ref: '#/definitions/features_bookmakers.BookmakerResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/features_bookmakers.Pagination'
+    type: object
+  features_bookmakers.BookmakerResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      logo_url:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+      website_url:
+        type: string
+    type: object
+  features_bookmakers.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  features_purchases.CreatePurchaseRequestRequest:
+    properties:
+      mno:
+        allOf:
+        - $ref: '#/definitions/features_purchases.MNO'
+        enum:
+        - vodacom
+        - airtel
+        - yas
+        - halotel
+      phone_number:
+        maxLength: 20
+        minLength: 10
+        type: string
+    required:
+    - mno
+    - phone_number
+    type: object
+  features_purchases.MNO:
+    enum:
+    - vodacom
+    - airtel
+    - yas
+    - halotel
+    type: string
+    x-enum-varnames:
+    - MNOVodacom
+    - MNOAirtel
+    - MNOYas
+    - MNOHalotel
+  features_purchases.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  features_purchases.PurchaseEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_purchases.PurchaseResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_purchases.PurchaseListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_purchases.PurchaseListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_purchases.PurchaseListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/features_purchases.Pagination'
+      purchases:
+        items:
+          $ref: '#/definitions/features_purchases.PurchaseResponse'
+        type: array
+    type: object
+  features_purchases.PurchaseRequestEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_purchases.PurchaseRequestResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_purchases.PurchaseRequestListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_purchases.PurchaseRequestListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_purchases.PurchaseRequestListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/features_purchases.Pagination'
+      purchase_requests:
+        items:
+          $ref: '#/definitions/features_purchases.PurchaseRequestResponse'
+        type: array
+    type: object
+  features_purchases.PurchaseRequestResponse:
+    properties:
+      amount:
+        type: number
+      betslip_id:
+        type: string
+      confirmed_at:
+        type: string
+      created_at:
+        type: string
+      currency:
+        type: string
+      expires_at:
+        type: string
+      failed_at:
+        type: string
+      failure_reason:
+        type: string
+      id:
+        type: string
+      mno:
+        type: string
+      phone_number:
+        type: string
+      provider:
+        type: string
+      provider_reference:
+        type: string
+      provider_transaction_id:
+        type: string
+      requested_at:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  features_purchases.PurchaseResponse:
+    properties:
+      amount:
+        type: number
+      betslip:
+        $ref: '#/definitions/features_purchases.PurchasedBetslipResponse'
+      betslip_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      purchase_request_id:
+        type: string
+      purchased_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  features_purchases.PurchasedBetslipEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_purchases.PurchasedBetslipResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_purchases.PurchasedBetslipListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_purchases.PurchasedBetslipListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_purchases.PurchasedBetslipListResponse:
+    properties:
+      betslips:
+        items:
+          $ref: '#/definitions/features_purchases.PurchasedBetslipResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/features_purchases.Pagination'
+    type: object
+  features_purchases.PurchasedBetslipResponse:
+    properties:
+      bookmaker_code:
+        type: string
+      bookmaker_id:
+        type: string
+      bookmaker_name:
+        type: string
+      description:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      is_expired:
+        type: boolean
+      legs:
+        items:
+          $ref: '#/definitions/features_purchases.PurchasedLegResponse'
+        type: array
+      published_at:
+        type: string
+      risk_level:
+        type: string
+      sport:
+        type: string
+      stake_price:
+        type: number
+      tipster_display_name:
+        type: string
+      tipster_user_id:
+        type: string
+      title:
+        type: string
+      total_odds:
+        type: number
+    type: object
+  features_purchases.PurchasedLegResponse:
+    properties:
+      betslip_id:
+        type: string
+      created_at:
+        type: string
+      event_name:
+        type: string
+      event_starts_at:
+        type: string
+      id:
+        type: string
+      market_type:
+        type: string
+      odds:
+        type: number
+      position:
+        type: integer
+      selection:
+        type: string
+    type: object
+  features_purchases.TemboWebhookEnvelope:
+    properties:
+      payload:
+        items:
+          type: integer
+        type: array
+      signature:
+        type: string
+      timestamp:
+        type: string
+    type: object
+  features_tipsters.EarningEntryResponse:
+    properties:
+      betslip_id:
+        type: string
+      betslip_title:
+        type: string
+      buyer_user_id:
+        type: string
+      buyer_username:
+        type: string
+      created_at:
+        type: string
+      currency:
+        type: string
+      earned_at:
+        type: string
+      gross_amount:
+        type: number
+      id:
+        type: string
+      platform_fee_amount:
+        type: number
+      purchase_id:
+        type: string
+      purchase_request_id:
+        type: string
+      status:
+        type: string
+      tipster_amount:
+        type: number
+      tipster_user_id:
+        type: string
+    type: object
+  features_tipsters.EarningListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_tipsters.EarningListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_tipsters.EarningListResponse:
+    properties:
+      earnings:
+        items:
+          $ref: '#/definitions/features_tipsters.EarningEntryResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/features_tipsters.Pagination'
+    type: object
+  features_tipsters.EarningSummaryEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_tipsters.EarningSummaryResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_tipsters.EarningSummaryResponse:
+    properties:
+      available_balance:
+        type: number
+      available_entries:
+        type: integer
+      currency:
+        type: string
+      paid_amount:
+        type: number
+      paid_entries:
+        type: integer
+      pending_payout_amount:
+        type: number
+      pending_payout_entries:
+        type: integer
+      platform_fees:
+        type: number
+      reversed_amount:
+        type: number
+      reversed_entries:
+        type: integer
+      tipster_user_id:
+        type: string
+      total_earned:
+        type: number
+      total_gross:
+        type: number
+    type: object
+  features_tipsters.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  features_tipsters.PayoutListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_tipsters.PayoutListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_tipsters.PayoutListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/features_tipsters.Pagination'
+      payouts:
+        items:
+          $ref: '#/definitions/features_tipsters.PayoutResponse'
+        type: array
+    type: object
+  features_tipsters.PayoutResponse:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      currency:
+        type: string
+      earning_count:
+        type: integer
+      id:
+        type: string
+      paid_at:
+        type: string
+      status:
+        type: string
+      tipster_user_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  features_tipsters.PerformanceResponse:
+    properties:
+      average_odds:
+        type: number
+      betslip_win_rate:
+        type: number
+      leg_win_rate:
+        type: number
+      lost_betslips:
+        type: integer
+      lost_legs:
+        type: integer
+      published_betslips:
+        type: integer
+      recent_form:
+        items:
+          type: string
+        type: array
+      settled_betslips:
+        type: integer
+      settled_legs:
+        type: integer
+      void_betslips:
+        type: integer
+      void_legs:
+        type: integer
+      won_betslips:
+        type: integer
+      won_legs:
+        type: integer
+    type: object
+  features_tipsters.ProfileEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_tipsters.ProfileResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_tipsters.ProfileResponse:
+    properties:
+      bio:
+        type: string
+      category_slug:
+        type: string
+      display_name:
+        type: string
+      email_verified:
+        type: boolean
+      performance:
+        $ref: '#/definitions/features_tipsters.PerformanceResponse'
+      status:
+        type: string
+      user_id:
+        type: string
+      verified:
+        type: boolean
+    type: object
+  features_tipsters.PublicProfileEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_tipsters.PublicProfileResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_tipsters.PublicProfileListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_tipsters.PublicProfileListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_tipsters.PublicProfileListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/features_tipsters.Pagination'
+      tipsters:
+        items:
+          $ref: '#/definitions/features_tipsters.PublicProfileResponse'
+        type: array
+    type: object
+  features_tipsters.PublicProfileResponse:
+    properties:
+      bio:
+        type: string
+      category_slug:
+        type: string
+      display_name:
+        type: string
+      performance:
+        $ref: '#/definitions/features_tipsters.PerformanceResponse'
+      user_id:
+        type: string
+      verified:
+        type: boolean
+    type: object
+  features_tipsters.UpdateMeRequest:
+    properties:
+      bio:
+        maxLength: 500
+        type: string
+      category_slug:
+        maxLength: 50
+        type: string
+      display_name:
+        maxLength: 100
+        minLength: 3
+        type: string
+    type: object
+  features_users.UpdateMeRequest:
+    properties:
+      avatar_url:
+        type: string
+      email:
+        maxLength: 255
+        type: string
+      username:
+        maxLength: 50
+        minLength: 3
+        type: string
+    type: object
+  features_users.UserEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/features_users.UserResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  features_users.UserResponse:
+    properties:
+      avatar_url:
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      id:
+        type: string
+      phone:
+        type: string
+      phone_verified:
+        type: boolean
+      status:
+        type: string
+      username:
+        type: string
+    type: object
+  httpbase.JSONResponse:
+    properties:
+      data: {}
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.CommentEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/social.CommentResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.CommentListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/social.CommentListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.CommentListResponse:
+    properties:
+      comments:
+        items:
+          $ref: '#/definitions/social.CommentResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/social.Pagination'
+    type: object
+  social.CommentResponse:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      like_count:
+        type: integer
+      liked_by_viewer:
+        type: boolean
+      parent_id:
+        type: string
+      post_id:
+        type: string
+      updated_at:
+        type: string
+      user:
+        $ref: '#/definitions/social.CommentUserResponse'
+    type: object
+  social.CommentUserResponse:
+    properties:
+      avatar_url:
+        type: string
+      user_id:
+        type: string
+      username:
+        type: string
+    type: object
+  social.CreateCommentRequest:
+    properties:
+      content:
+        maxLength: 1000
+        minLength: 1
+        type: string
+      parent_id:
+        type: string
+    required:
+    - content
+    type: object
+  social.CreatePostRequest:
+    properties:
+      betslip_id:
+        type: string
+      content:
+        maxLength: 2000
+        minLength: 1
+        type: string
+      image_url:
+        maxLength: 1000
+        type: string
+      post_type:
+        enum:
+        - general
+        - tip
+        type: string
+      status:
+        enum:
+        - published
+        type: string
+    required:
+    - content
+    type: object
+  social.FollowListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/social.FollowListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.FollowListResponse:
+    properties:
+      follows:
+        items:
+          $ref: '#/definitions/social.FollowResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/social.Pagination'
+    type: object
+  social.FollowResponse:
+    properties:
+      created_at:
+        type: string
+      display_name:
+        type: string
+      id:
+        type: string
+      tipster_user_id:
+        type: string
+    type: object
+  social.MessageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/social.MessageResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  social.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  social.PostEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/social.PostResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.PostListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/social.PostListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  social.PostListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/social.Pagination'
+      posts:
+        items:
+          $ref: '#/definitions/social.PostResponse'
+        type: array
+    type: object
+  social.PostResponse:
+    properties:
+      betslip_id:
+        type: string
+      comment_count:
+        type: integer
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      like_count:
+        type: integer
+      liked_by_viewer:
+        type: boolean
+      post_type:
+        type: string
+      status:
+        type: string
+      tipster:
+        $ref: '#/definitions/social.TipsterSummaryResponse'
+      updated_at:
+        type: string
+    type: object
+  social.TipsterSummaryResponse:
+    properties:
+      display_name:
+        type: string
+      is_following:
+        type: boolean
+      user_id:
+        type: string
+    type: object
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API for Odz, a betting marketplace
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: ODZ API
+paths:
+  /auth/email/request-verification:
+    post:
+      description: It sends a verification code to the authenticated user's current
+        email address
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.RequestEmailVerificationEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Request email verification code
+      tags:
+      - Authentication
+  /auth/email/verify:
+    post:
+      consumes:
+      - application/json
+      description: It verifies the code sent to the authenticated user's current email
+        address
+      parameters:
+      - description: Email verification payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_auth.VerifyEmailRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.VerifyEmailEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Verify email code
+      tags:
+      - Authentication
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: It revokes the refresh session represented by the supplied refresh
+        token
+      parameters:
+      - description: Logout payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_auth.LogoutRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.MessageEnvelope'
+      summary: Log out of current session
+      tags:
+      - Authentication
+  /auth/logout-all:
+    post:
+      description: It revokes all active sessions for the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Log out of all sessions
+      tags:
+      - Authentication
+  /auth/me:
+    get:
+      description: It returns the currently authenticated user profile from the access
+        token context
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.AuthMeEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get current authenticated user
+      tags:
+      - Authentication
+  /auth/otp/request:
+    post:
+      consumes:
+      - application/json
+      description: It requests for an OTP for user authentication
+      parameters:
+      - description: OTP credential
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_auth.RequestOTPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.RequestOTPEnvelope'
+      summary: Request for an OTP
+      tags:
+      - Authentication
+  /auth/otp/verify:
+    post:
+      consumes:
+      - application/json
+      description: It verifies a login OTP and returns an access token plus refresh
+        token. Use the access token in Swagger Authorize as `Bearer <access_token>`.
+      parameters:
+      - description: OTP verification payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_auth.VerifyOTPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.AuthResponseEnvelope'
+      summary: Verify OTP and sign in
+      tags:
+      - Authentication
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: It exchanges a valid refresh token for a new access token and rotated
+        refresh token. Use the returned access token in Swagger Authorize as `Bearer
+        <access_token>`.
+      parameters:
+      - description: Refresh token payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_auth.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.AuthResponseEnvelope'
+      summary: Refresh access token
+      tags:
+      - Authentication
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: It registers a new user account after signup OTP verification and
+        returns an access token plus refresh token. Use the access token in Swagger
+        Authorize as `Bearer <access_token>`.
+      parameters:
+      - description: Registration payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_auth.AuthResponseEnvelope'
+      summary: Register account explicitly
+      tags:
+      - Authentication
+  /betslips:
+    get:
+      description: It returns published, non-expired betslips for public discovery
+      parameters:
+      - description: Search by title or description
+        in: query
+        name: q
+        type: string
+      - description: Filter by bookmaker ID
+        in: query
+        name: bookmaker_id
+        type: string
+      - description: Filter by tipster user ID
+        in: query
+        name: tipster_user_id
+        type: string
+      - description: Filter by sport
+        in: query
+        name: sport
+        type: string
+      - description: Filter by risk level
+        in: query
+        name: risk_level
+        type: string
+      - description: Number of betslips to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of betslips to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.DiscoveryListEnvelope'
+      summary: List published betslips
+      tags:
+      - Betslips
+    post:
+      consumes:
+      - application/json
+      description: It creates a draft betslip for the authenticated active tipster
+      parameters:
+      - description: Create betslip payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_betslips.CreateBetslipRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Create draft betslip
+      tags:
+      - Betslips
+  /betslips/{betslipID}:
+    delete:
+      description: It deletes a draft betslip owned by the authenticated active tipster
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete draft betslip
+      tags:
+      - Betslips
+    get:
+      description: It returns one betslip owned by the authenticated active tipster
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get own betslip
+      tags:
+      - Betslips
+    patch:
+      consumes:
+      - application/json
+      description: It updates a draft betslip owned by the authenticated active tipster
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      - description: Update betslip payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_betslips.UpdateBetslipRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Update draft betslip
+      tags:
+      - Betslips
+  /betslips/{betslipID}/legs:
+    post:
+      consumes:
+      - application/json
+      description: It adds a leg to a draft betslip owned by the authenticated active
+        tipster
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      - description: Create leg payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_betslips.CreateLegRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Add betslip leg
+      tags:
+      - Betslips
+  /betslips/{betslipID}/legs/{legID}:
+    delete:
+      description: It deletes a leg from a draft betslip owned by the authenticated
+        active tipster
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      - description: Leg ID
+        in: path
+        name: legID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete betslip leg
+      tags:
+      - Betslips
+    patch:
+      consumes:
+      - application/json
+      description: It updates a leg in a draft betslip owned by the authenticated
+        active tipster
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      - description: Leg ID
+        in: path
+        name: legID
+        required: true
+        type: string
+      - description: Update leg payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_betslips.UpdateLegRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Update betslip leg
+      tags:
+      - Betslips
+  /betslips/{betslipID}/publish:
+    post:
+      description: It publishes a draft betslip when it has at least one leg, a valid
+        bookmaker, and a future expiry
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.BetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Publish betslip
+      tags:
+      - Betslips
+  /betslips/{betslipID}/purchase-requests:
+    post:
+      consumes:
+      - application/json
+      description: It creates a payment intent for a published, non-expired betslip
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      - description: Purchase request payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_purchases.CreatePurchaseRequestRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchaseRequestEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Create purchase request
+      tags:
+      - Purchase Requests
+  /betslips/published/{betslipID}:
+    get:
+      description: It returns one published betslip. Full details are visible only
+        when the betslip is expired or has been purchased by the authenticated viewer.
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_betslips.DiscoveryEnvelope'
+      summary: Get published betslip
+      tags:
+      - Betslips
+  /bookmakers:
+    get:
+      description: It returns the active bookmaker catalog for marketplace use
+      parameters:
+      - description: Search by bookmaker name or code
+        in: query
+        name: q
+        type: string
+      - description: Number of bookmakers to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of bookmakers to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_bookmakers.BookmakerListEnvelope'
+      summary: List active bookmakers
+      tags:
+      - Bookmakers
+  /healthcheck:
+    get:
+      description: It checks if the System is Healthy and API is running (Tests for
+        Availability of the API)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpbase.JSONResponse'
+      summary: Checks System's Healthy
+      tags:
+      - Operations
+  /payment-callbacks/tembo:
+    post:
+      consumes:
+      - application/json
+      description: It receives TemboPlus payment callbacks and finalizes purchase
+        requests
+      parameters:
+      - description: Tembo webhook payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_purchases.TemboWebhookEnvelope'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpbase.JSONResponse'
+      summary: Handle Tembo payment callback
+      tags:
+      - Payment Callbacks
+  /purchase-requests:
+    get:
+      description: It returns the authenticated user's purchase requests
+      parameters:
+      - description: Filter by purchase request status
+        in: query
+        name: status
+        type: string
+      - description: Number of purchase requests to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of purchase requests to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchaseRequestListEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: List purchase requests
+      tags:
+      - Purchase Requests
+  /purchase-requests/{purchaseRequestID}:
+    get:
+      description: It returns one purchase request owned by the authenticated user
+      parameters:
+      - description: Purchase request ID
+        in: path
+        name: purchaseRequestID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchaseRequestEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get purchase request
+      tags:
+      - Purchase Requests
+  /purchased-betslips:
+    get:
+      description: It returns the authenticated user's unlocked betslips in a content-first
+        format
+      parameters:
+      - description: Number of purchased betslips to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of purchased betslips to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchasedBetslipListEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: List purchased betslips
+      tags:
+      - Purchased Betslips
+  /purchased-betslips/{betslipID}:
+    get:
+      description: It returns one unlocked betslip owned by the authenticated user
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchasedBetslipEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get purchased betslip
+      tags:
+      - Purchased Betslips
+  /purchases:
+    get:
+      description: It returns the authenticated user's successful betslip purchases
+      parameters:
+      - description: Number of purchases to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of purchases to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchaseListEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: List purchases
+      tags:
+      - Purchases
+  /purchases/{purchaseID}:
+    get:
+      description: It returns one successful betslip purchase owned by the authenticated
+        user
+      parameters:
+      - description: Purchase ID
+        in: path
+        name: purchaseID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_purchases.PurchaseEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get purchase
+      tags:
+      - Purchases
+  /social/comments/{commentID}/like:
+    delete:
+      description: It removes a comment like for the authenticated user.
+      parameters:
+      - description: Comment ID
+        in: path
+        name: commentID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Unlike comment
+      tags:
+      - Social
+    post:
+      description: It likes a comment for the authenticated user.
+      parameters:
+      - description: Comment ID
+        in: path
+        name: commentID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Like comment
+      tags:
+      - Social
+  /social/feed:
+    get:
+      description: It returns published tipster posts. Use following_only=true to
+        show only followed tipsters.
+      parameters:
+      - description: Show only posts from followed tipsters
+        in: query
+        name: following_only
+        type: boolean
+      - description: Number of posts to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of posts to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.PostListEnvelope'
+      summary: List social feed
+      tags:
+      - Social
+  /social/follows/me:
+    get:
+      description: It returns tipsters followed by the authenticated user.
+      parameters:
+      - description: Number of follows to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of follows to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.FollowListEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: List followed tipsters
+      tags:
+      - Social
+  /social/posts:
+    post:
+      consumes:
+      - application/json
+      description: It creates a social post for the authenticated active tipster.
+      parameters:
+      - description: Create post payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/social.CreatePostRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.PostEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Create tipster post
+      tags:
+      - Social
+  /social/posts/{postID}:
+    get:
+      description: It returns one published social post.
+      parameters:
+      - description: Post ID
+        in: path
+        name: postID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.PostEnvelope'
+      summary: Get post
+      tags:
+      - Social
+  /social/posts/{postID}/comments:
+    get:
+      description: It lists comments for a published post.
+      parameters:
+      - description: Post ID
+        in: path
+        name: postID
+        required: true
+        type: string
+      - description: Number of comments to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of comments to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.CommentListEnvelope'
+      summary: List comments
+      tags:
+      - Social
+    post:
+      consumes:
+      - application/json
+      description: It creates a comment or reply on a published post.
+      parameters:
+      - description: Post ID
+        in: path
+        name: postID
+        required: true
+        type: string
+      - description: Create comment payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/social.CreateCommentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.CommentEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Create comment
+      tags:
+      - Social
+  /social/posts/{postID}/like:
+    delete:
+      description: It removes a post like for the authenticated user.
+      parameters:
+      - description: Post ID
+        in: path
+        name: postID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Unlike post
+      tags:
+      - Social
+    post:
+      description: It likes a published post for the authenticated user.
+      parameters:
+      - description: Post ID
+        in: path
+        name: postID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Like post
+      tags:
+      - Social
+  /social/tipsters/{tipsterUserID}/follow:
+    delete:
+      description: It removes a tipster follow for the authenticated user.
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: tipsterUserID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Unfollow tipster
+      tags:
+      - Social
+    post:
+      description: It follows an active tipster for the authenticated user.
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: tipsterUserID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.MessageEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Follow tipster
+      tags:
+      - Social
+  /social/tipsters/{tipsterUserID}/posts:
+    get:
+      description: It returns published posts for one active tipster.
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: tipsterUserID
+        required: true
+        type: string
+      - description: Number of posts to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of posts to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/social.PostListEnvelope'
+      summary: List tipster posts
+      tags:
+      - Social
+  /tipsters:
+    get:
+      description: It returns active tipsters for marketplace discovery
+      parameters:
+      - description: Search by display name, bio, or category
+        in: query
+        name: q
+        type: string
+      - description: Filter by category slug
+        in: query
+        name: category_slug
+        type: string
+      - description: Filter by verification badge
+        in: query
+        name: verified
+        type: boolean
+      - description: Number of tipsters to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of tipsters to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.PublicProfileListEnvelope'
+      summary: List public tipsters
+      tags:
+      - Tipsters
+  /tipsters/{userID}:
+    get:
+      description: It returns one active tipster profile for marketplace discovery
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.PublicProfileEnvelope'
+      summary: Get public tipster profile
+      tags:
+      - Tipsters
+  /tipsters/me:
+    get:
+      description: It returns the authenticated active tipster profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.ProfileEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get current tipster profile
+      tags:
+      - Tipsters
+    patch:
+      consumes:
+      - application/json
+      description: It updates the authenticated active tipster's editable profile
+        fields
+      parameters:
+      - description: Tipster profile update payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_tipsters.UpdateMeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.ProfileEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Update current tipster profile
+      tags:
+      - Tipsters
+  /tipsters/me/earnings:
+    get:
+      description: It returns the authenticated active tipster's earnings balance
+        summary
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.EarningSummaryEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get current tipster earnings summary
+      tags:
+      - Tipsters
+  /tipsters/me/earnings/entries:
+    get:
+      description: It returns immutable earning ledger entries for the authenticated
+        active tipster
+      parameters:
+      - description: Number of earnings to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of earnings to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.EarningListEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: List current tipster earnings
+      tags:
+      - Tipsters
+  /tipsters/me/payouts:
+    get:
+      description: It returns payout batches for the authenticated active tipster
+      parameters:
+      - description: Number of payouts to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of payouts to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.PayoutListEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: List current tipster payouts
+      tags:
+      - Tipsters
+  /tipsters/me/step-down:
+    post:
+      description: It revokes the authenticated tipster's publishing capability while
+        keeping the underlying user account
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_tipsters.ProfileEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Step down as a tipster
+      tags:
+      - Tipsters
+  /users/me:
+    get:
+      description: It returns the authenticated user's profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_users.UserEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Get current user profile
+      tags:
+      - Users
+    patch:
+      consumes:
+      - application/json
+      description: It updates the authenticated user's basic profile fields
+      parameters:
+      - description: Profile update payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/features_users.UpdateMeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/features_users.UserEnvelope'
+      security:
+      - ApiKeyAuth: []
+      summary: Update current user profile
+      tags:
+      - Users
+securityDefinitions:
+  ApiKeyAuth:
+    description: Enter `Bearer <access_token>`. Obtain the access token from `/auth/otp/verify`,
+      `/auth/register`, or `/auth/refresh`.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

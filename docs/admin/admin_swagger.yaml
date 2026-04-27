@@ -1,0 +1,2013 @@
+basePath: /admin/v1
+definitions:
+  auth.AdminMeEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/auth.AdminMeResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  auth.AdminMeResponse:
+    properties:
+      access_token_expires_at:
+        type: string
+      access_token_issued_at:
+        type: string
+      admin:
+        $ref: '#/definitions/auth.AuthenticatedAdmin'
+      authenticated:
+        type: boolean
+      session_id:
+        type: string
+    type: object
+  auth.AuthResponse:
+    properties:
+      access_token:
+        type: string
+      access_token_expires_at:
+        type: string
+      admin:
+        $ref: '#/definitions/auth.AuthenticatedAdmin'
+      refresh_token:
+        type: string
+      refresh_token_expires_at:
+        type: string
+    type: object
+  auth.AuthResponseEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/auth.AuthResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  auth.AuthenticatedAdmin:
+    properties:
+      email:
+        type: string
+      id:
+        type: string
+      status:
+        type: string
+    type: object
+  auth.LoginChallengeEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/auth.LoginChallengeResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  auth.LoginChallengeResponse:
+    properties:
+      email:
+        type: string
+      expires_at:
+        type: string
+      message:
+        type: string
+    type: object
+  auth.LoginRequest:
+    properties:
+      email:
+        maxLength: 255
+        type: string
+      password:
+        maxLength: 72
+        minLength: 8
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  auth.LogoutRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  auth.MessageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/auth.MessageResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  auth.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  auth.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  auth.VerifyLoginRequest:
+    properties:
+      code:
+        type: string
+      email:
+        maxLength: 255
+        type: string
+    required:
+    - code
+    - email
+    type: object
+  betslips.BetslipEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/betslips.BetslipResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  betslips.BetslipListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/betslips.BetslipListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  betslips.BetslipListResponse:
+    properties:
+      betslips:
+        items:
+          $ref: '#/definitions/betslips.BetslipResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/betslips.Pagination'
+    type: object
+  betslips.BetslipResponse:
+    properties:
+      bookmaker:
+        $ref: '#/definitions/betslips.BookmakerSummaryResponse'
+      bookmaker_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      legs:
+        items:
+          $ref: '#/definitions/betslips.LegResponse'
+        type: array
+      published_at:
+        type: string
+      result_status:
+        type: string
+      risk_level:
+        type: string
+      settled_at:
+        type: string
+      settled_by_admin_id:
+        type: string
+      sport:
+        type: string
+      stake_price:
+        type: number
+      status:
+        type: string
+      tipster:
+        $ref: '#/definitions/betslips.TipsterSummaryResponse'
+      tipster_user_id:
+        type: string
+      title:
+        type: string
+      total_odds:
+        type: number
+      updated_at:
+        type: string
+    type: object
+  betslips.BookmakerSummaryResponse:
+    properties:
+      code:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  betslips.LegResponse:
+    properties:
+      betslip_id:
+        type: string
+      created_at:
+        type: string
+      event_name:
+        type: string
+      event_starts_at:
+        type: string
+      id:
+        type: string
+      market_type:
+        type: string
+      odds:
+        type: number
+      position:
+        type: integer
+      result_status:
+        type: string
+      selection:
+        type: string
+      settled_at:
+        type: string
+      settled_by_admin_id:
+        type: string
+    type: object
+  betslips.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  betslips.ResultStatus:
+    enum:
+    - pending
+    - won
+    - lost
+    - void
+    type: string
+    x-enum-varnames:
+    - ResultPending
+    - ResultWon
+    - ResultLost
+    - ResultVoid
+  betslips.SettleLegRequest:
+    properties:
+      result_status:
+        allOf:
+        - $ref: '#/definitions/betslips.ResultStatus'
+        enum:
+        - pending
+        - won
+        - lost
+        - void
+    required:
+    - result_status
+    type: object
+  betslips.TipsterSummaryResponse:
+    properties:
+      display_name:
+        type: string
+      user_id:
+        type: string
+    type: object
+  bookmakers.BookmakerEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/bookmakers.BookmakerResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  bookmakers.BookmakerListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/bookmakers.BookmakerListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  bookmakers.BookmakerListResponse:
+    properties:
+      bookmakers:
+        items:
+          $ref: '#/definitions/bookmakers.BookmakerResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/bookmakers.Pagination'
+    type: object
+  bookmakers.BookmakerResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      logo_url:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+      website_url:
+        type: string
+    type: object
+  bookmakers.CreateBookmakerRequest:
+    properties:
+      code:
+        maxLength: 50
+        type: string
+      is_active:
+        type: boolean
+      logo_url:
+        type: string
+      name:
+        maxLength: 100
+        type: string
+      website_url:
+        type: string
+    required:
+    - code
+    - name
+    type: object
+  bookmakers.MessageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/bookmakers.MessageResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  bookmakers.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  bookmakers.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  bookmakers.UpdateBookmakerRequest:
+    properties:
+      code:
+        maxLength: 50
+        type: string
+      is_active:
+        type: boolean
+      logo_url:
+        type: string
+      name:
+        maxLength: 100
+        type: string
+      website_url:
+        type: string
+    type: object
+  finance.SummaryEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/finance.SummaryResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  finance.SummaryResponse:
+    properties:
+      available_balance:
+        type: number
+      earning_entry_count:
+        type: integer
+      gross_sales:
+        type: number
+      paid_payout_amount:
+        type: number
+      paid_payout_count:
+        type: integer
+      pending_payout_amount:
+        type: number
+      pending_payout_count:
+        type: integer
+      platform_fees:
+        type: number
+      purchase_count:
+        type: integer
+      reversed_amount:
+        type: number
+      tipster_earnings:
+        type: number
+    type: object
+  finance.TopTipsterResponse:
+    properties:
+      available_balance:
+        type: number
+      betslip_win_rate:
+        type: number
+      display_name:
+        type: string
+      gross_sales:
+        type: number
+      lost_betslips:
+        type: integer
+      paid_amount:
+        type: number
+      pending_payout_amount:
+        type: number
+      platform_fees:
+        type: number
+      purchase_count:
+        type: integer
+      settled_betslips:
+        type: integer
+      tipster_earnings:
+        type: number
+      tipster_user_id:
+        type: string
+      username:
+        type: string
+      void_betslips:
+        type: integer
+      won_betslips:
+        type: integer
+    type: object
+  finance.TopTipstersEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/finance.TopTipstersResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  finance.TopTipstersResponse:
+    properties:
+      limit:
+        type: integer
+      tipsters:
+        items:
+          $ref: '#/definitions/finance.TopTipsterResponse'
+        type: array
+    type: object
+  payments.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  payments.PurchaseEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/payments.PurchaseResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  payments.PurchaseListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/payments.PurchaseListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  payments.PurchaseListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/payments.Pagination'
+      purchases:
+        items:
+          $ref: '#/definitions/payments.PurchaseResponse'
+        type: array
+    type: object
+  payments.PurchaseRequestEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/payments.PurchaseRequestResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  payments.PurchaseRequestListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/payments.PurchaseRequestListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  payments.PurchaseRequestListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/payments.Pagination'
+      purchase_requests:
+        items:
+          $ref: '#/definitions/payments.PurchaseRequestResponse'
+        type: array
+    type: object
+  payments.PurchaseRequestResponse:
+    properties:
+      amount:
+        type: number
+      betslip_id:
+        type: string
+      betslip_title:
+        type: string
+      confirmed_at:
+        type: string
+      created_at:
+        type: string
+      currency:
+        type: string
+      expires_at:
+        type: string
+      failed_at:
+        type: string
+      failure_reason:
+        type: string
+      id:
+        type: string
+      last_reconciled_at:
+        type: string
+      mno:
+        type: string
+      phone_number:
+        type: string
+      provider:
+        type: string
+      provider_reference:
+        type: string
+      provider_transaction_id:
+        type: string
+      reconciliation_attempts:
+        type: integer
+      reconciliation_error:
+        type: string
+      requested_at:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+      user_email:
+        type: string
+      user_id:
+        type: string
+      user_phone:
+        type: string
+      username:
+        type: string
+    type: object
+  payments.PurchaseResponse:
+    properties:
+      amount:
+        type: number
+      betslip_id:
+        type: string
+      betslip_title:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      purchase_request_id:
+        type: string
+      purchased_at:
+        type: string
+      user_email:
+        type: string
+      user_id:
+        type: string
+      user_phone:
+        type: string
+      username:
+        type: string
+    type: object
+  payments.ReconciliationEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/payments.ReconciliationResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  payments.ReconciliationResponse:
+    properties:
+      checked:
+        type: integer
+      confirmed:
+        type: integer
+      errored:
+        type: integer
+      failed:
+        type: integer
+      pending:
+        type: integer
+      request:
+        $ref: '#/definitions/payments.PurchaseRequestResponse'
+    type: object
+  tipsters.CreateTipsterRequest:
+    properties:
+      bio:
+        maxLength: 500
+        type: string
+      category_slug:
+        maxLength: 50
+        type: string
+      display_name:
+        maxLength: 100
+        minLength: 3
+        type: string
+      user_id:
+        type: string
+    required:
+    - display_name
+    - user_id
+    type: object
+  tipsters.EarningEntryResponse:
+    properties:
+      betslip_id:
+        type: string
+      betslip_title:
+        type: string
+      buyer_user_id:
+        type: string
+      buyer_username:
+        type: string
+      created_at:
+        type: string
+      currency:
+        type: string
+      earned_at:
+        type: string
+      gross_amount:
+        type: number
+      id:
+        type: string
+      platform_fee_amount:
+        type: number
+      purchase_id:
+        type: string
+      purchase_request_id:
+        type: string
+      status:
+        type: string
+      tipster_amount:
+        type: number
+      tipster_user_id:
+        type: string
+    type: object
+  tipsters.EarningListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/tipsters.EarningListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  tipsters.EarningListResponse:
+    properties:
+      earnings:
+        items:
+          $ref: '#/definitions/tipsters.EarningEntryResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/tipsters.Pagination'
+    type: object
+  tipsters.EarningSummaryEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/tipsters.EarningSummaryResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  tipsters.EarningSummaryResponse:
+    properties:
+      available_balance:
+        type: number
+      available_entries:
+        type: integer
+      currency:
+        type: string
+      paid_amount:
+        type: number
+      paid_entries:
+        type: integer
+      pending_payout_amount:
+        type: number
+      pending_payout_entries:
+        type: integer
+      platform_fees:
+        type: number
+      reversed_amount:
+        type: number
+      reversed_entries:
+        type: integer
+      tipster_user_id:
+        type: string
+      total_earned:
+        type: number
+      total_gross:
+        type: number
+    type: object
+  tipsters.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  tipsters.PayoutEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/tipsters.PayoutResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  tipsters.PayoutListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/tipsters.PayoutListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  tipsters.PayoutListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/tipsters.Pagination'
+      payouts:
+        items:
+          $ref: '#/definitions/tipsters.PayoutResponse'
+        type: array
+    type: object
+  tipsters.PayoutResponse:
+    properties:
+      amount:
+        type: number
+      created_at:
+        type: string
+      created_by_admin_id:
+        type: string
+      currency:
+        type: string
+      earning_count:
+        type: integer
+      id:
+        type: string
+      paid_at:
+        type: string
+      paid_by_admin_id:
+        type: string
+      status:
+        type: string
+      tipster_user_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  tipsters.PerformanceResponse:
+    properties:
+      average_odds:
+        type: number
+      betslip_win_rate:
+        type: number
+      leg_win_rate:
+        type: number
+      lost_betslips:
+        type: integer
+      lost_legs:
+        type: integer
+      published_betslips:
+        type: integer
+      recent_form:
+        items:
+          type: string
+        type: array
+      settled_betslips:
+        type: integer
+      settled_legs:
+        type: integer
+      total_purchases:
+        type: integer
+      total_revenue:
+        type: number
+      void_betslips:
+        type: integer
+      void_legs:
+        type: integer
+      won_betslips:
+        type: integer
+      won_legs:
+        type: integer
+    type: object
+  tipsters.TipsterEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/tipsters.TipsterResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  tipsters.TipsterListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/tipsters.TipsterListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  tipsters.TipsterListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/tipsters.Pagination'
+      tipsters:
+        items:
+          $ref: '#/definitions/tipsters.TipsterResponse'
+        type: array
+    type: object
+  tipsters.TipsterResponse:
+    properties:
+      activated_at:
+        type: string
+      bio:
+        type: string
+      category_slug:
+        type: string
+      display_name:
+        type: string
+      issued_at:
+        type: string
+      performance:
+        $ref: '#/definitions/tipsters.PerformanceResponse'
+      status:
+        type: string
+      user:
+        $ref: '#/definitions/tipsters.UserSummary'
+      user_id:
+        type: string
+      verified:
+        type: boolean
+    type: object
+  tipsters.TipsterStatus:
+    enum:
+    - issued
+    - active
+    - suspended
+    - revoked
+    type: string
+    x-enum-varnames:
+    - TipsterStatusIssued
+    - TipsterStatusActive
+    - TipsterStatusSuspended
+    - TipsterStatusRevoked
+  tipsters.UpdateTipsterStatusRequest:
+    properties:
+      status:
+        allOf:
+        - $ref: '#/definitions/tipsters.TipsterStatus'
+        enum:
+        - issued
+        - active
+        - suspended
+        - revoked
+    required:
+    - status
+    type: object
+  tipsters.UserSummary:
+    properties:
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      id:
+        type: string
+      phone:
+        type: string
+      status:
+        type: string
+      username:
+        type: string
+    type: object
+  users.CreateUserRequest:
+    properties:
+      avatar_url:
+        type: string
+      email:
+        maxLength: 255
+        type: string
+      phone:
+        type: string
+      status:
+        allOf:
+        - $ref: '#/definitions/users.Status'
+        enum:
+        - pending
+        - active
+        - suspended
+      username:
+        maxLength: 50
+        minLength: 3
+        type: string
+    required:
+    - phone
+    - username
+    type: object
+  users.MessageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/users.MessageResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  users.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  users.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  users.Status:
+    enum:
+    - pending
+    - active
+    - suspended
+    type: string
+    x-enum-varnames:
+    - StatusPending
+    - StatusActive
+    - StatusSuspended
+  users.UpdateUserRequest:
+    properties:
+      avatar_url:
+        type: string
+      email:
+        maxLength: 255
+        type: string
+      phone:
+        type: string
+      status:
+        allOf:
+        - $ref: '#/definitions/users.Status'
+        enum:
+        - pending
+        - active
+        - suspended
+      username:
+        maxLength: 50
+        minLength: 3
+        type: string
+    type: object
+  users.UserEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/users.UserResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  users.UserListEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/users.UserListResponse'
+      error:
+        type: boolean
+      message:
+        type: string
+    type: object
+  users.UserListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/users.Pagination'
+      users:
+        items:
+          $ref: '#/definitions/users.UserResponse'
+        type: array
+    type: object
+  users.UserResponse:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      id:
+        type: string
+      phone:
+        type: string
+      phone_verified:
+        type: boolean
+      status:
+        type: string
+      updated_at:
+        type: string
+      username:
+        type: string
+    type: object
+info:
+  contact:
+    email: admin-support@swagger.io
+    name: Admin API Support
+    url: http://www.swagger.io/support
+  description: Internal admin API for ODZ platform operations
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: ODZ Admin API
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: It verifies admin email and password, then sends an email OTP for
+        second-factor login
+      parameters:
+      - description: Admin login payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.LoginChallengeEnvelope'
+      summary: Request admin login code
+      tags:
+      - Admin Authentication
+  /auth/login/verify:
+    post:
+      consumes:
+      - application/json
+      description: It verifies the admin email OTP and returns an access token plus
+        refresh token
+      parameters:
+      - description: Admin login verification payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/auth.VerifyLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.AuthResponseEnvelope'
+      summary: Verify admin login code
+      tags:
+      - Admin Authentication
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: It revokes the admin refresh session represented by the supplied
+        refresh token
+      parameters:
+      - description: Admin logout payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/auth.LogoutRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.MessageEnvelope'
+      summary: Log out of current admin session
+      tags:
+      - Admin Authentication
+  /auth/logout-all:
+    post:
+      description: It revokes all active sessions for the authenticated admin
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.MessageEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Log out of all admin sessions
+      tags:
+      - Admin Authentication
+  /auth/me:
+    get:
+      description: It returns the currently authenticated admin bootstrap state from
+        the access token context
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.AdminMeEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get current authenticated admin
+      tags:
+      - Admin Authentication
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: It exchanges a valid admin refresh token for a new access token
+        and rotated refresh token
+      parameters:
+      - description: Admin refresh token payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.AuthResponseEnvelope'
+      summary: Refresh admin access token
+      tags:
+      - Admin Authentication
+  /betslips:
+    get:
+      description: It returns betslips for internal admin settlement operations
+      parameters:
+      - description: Search by title, description, tipster, or bookmaker
+        in: query
+        name: q
+        type: string
+      - description: Filter by betslip status
+        in: query
+        name: status
+        type: string
+      - description: Filter by result status
+        in: query
+        name: result_status
+        type: string
+      - description: Number of betslips to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of betslips to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/betslips.BetslipListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List betslips
+      tags:
+      - Admin Betslips
+  /betslips/{betslipID}:
+    get:
+      description: It returns one betslip with its settlement details for admin operations
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/betslips.BetslipEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get betslip
+      tags:
+      - Admin Betslips
+  /betslips/{betslipID}/legs/{legID}/settlement:
+    patch:
+      consumes:
+      - application/json
+      description: It settles a single betslip leg and derives the parent betslip
+        result automatically
+      parameters:
+      - description: Betslip ID
+        in: path
+        name: betslipID
+        required: true
+        type: string
+      - description: Leg ID
+        in: path
+        name: legID
+        required: true
+        type: string
+      - description: Leg settlement payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/betslips.SettleLegRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/betslips.BetslipEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Settle betslip leg
+      tags:
+      - Admin Betslips
+  /bookmakers:
+    get:
+      description: It returns bookmakers for internal admin operations
+      parameters:
+      - description: Search by name or code
+        in: query
+        name: q
+        type: string
+      - description: Filter by active status
+        in: query
+        name: is_active
+        type: boolean
+      - description: Number of bookmakers to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of bookmakers to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookmakers.BookmakerListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List bookmakers
+      tags:
+      - Admin Bookmakers
+    post:
+      consumes:
+      - application/json
+      description: It creates a bookmaker in the internal catalog
+      parameters:
+      - description: Create bookmaker payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/bookmakers.CreateBookmakerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookmakers.BookmakerEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Create bookmaker
+      tags:
+      - Admin Bookmakers
+  /bookmakers/{bookmakerID}:
+    delete:
+      description: It deletes a bookmaker from the internal catalog
+      parameters:
+      - description: Bookmaker ID
+        in: path
+        name: bookmakerID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookmakers.MessageEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Delete bookmaker
+      tags:
+      - Admin Bookmakers
+    get:
+      description: It returns a single bookmaker for admin operations
+      parameters:
+      - description: Bookmaker ID
+        in: path
+        name: bookmakerID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookmakers.BookmakerEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get bookmaker
+      tags:
+      - Admin Bookmakers
+    patch:
+      consumes:
+      - application/json
+      description: It updates a bookmaker in the internal catalog
+      parameters:
+      - description: Bookmaker ID
+        in: path
+        name: bookmakerID
+        required: true
+        type: string
+      - description: Update bookmaker payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/bookmakers.UpdateBookmakerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookmakers.BookmakerEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Update bookmaker
+      tags:
+      - Admin Bookmakers
+  /finance/summary:
+    get:
+      description: It returns platform-wide financial reporting totals for admin operations
+      parameters:
+      - description: Start timestamp in RFC3339 format
+        in: query
+        name: from
+        type: string
+      - description: End timestamp in RFC3339 format
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/finance.SummaryEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get finance summary
+      tags:
+      - Admin Finance
+  /finance/top-tipsters:
+    get:
+      description: It returns tipsters ranked by tipster earnings for admin finance
+        reporting
+      parameters:
+      - description: Start timestamp in RFC3339 format
+        in: query
+        name: from
+        type: string
+      - description: End timestamp in RFC3339 format
+        in: query
+        name: to
+        type: string
+      - description: Number of tipsters to return
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/finance.TopTipstersEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List top earning tipsters
+      tags:
+      - Admin Finance
+  /purchase-requests:
+    get:
+      description: It returns payment request records for admin operations
+      parameters:
+      - description: Search username, phone, email, betslip title, provider reference,
+          or provider transaction ID
+        in: query
+        name: q
+        type: string
+      - description: Filter by request status
+        in: query
+        name: status
+        type: string
+      - description: Filter by user ID
+        in: query
+        name: user_id
+        type: string
+      - description: Filter by betslip ID
+        in: query
+        name: betslip_id
+        type: string
+      - description: Filter by exact provider reference
+        in: query
+        name: provider_reference
+        type: string
+      - description: Filter requested_at from RFC3339 timestamp
+        in: query
+        name: requested_from
+        type: string
+      - description: Filter requested_at to RFC3339 timestamp
+        in: query
+        name: requested_to
+        type: string
+      - description: Number of records to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of records to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/payments.PurchaseRequestListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List purchase requests
+      tags:
+      - Admin Payments
+  /purchase-requests/{purchaseRequestID}:
+    get:
+      description: It returns one payment request with reconciliation details
+      parameters:
+      - description: Purchase request ID
+        in: path
+        name: purchaseRequestID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/payments.PurchaseRequestEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get purchase request
+      tags:
+      - Admin Payments
+  /purchase-requests/{purchaseRequestID}/reconcile:
+    post:
+      description: It manually asks the provider for the latest status of one payment
+        request
+      parameters:
+      - description: Purchase request ID
+        in: path
+        name: purchaseRequestID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/payments.ReconciliationEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Reconcile purchase request
+      tags:
+      - Admin Payments
+  /purchases:
+    get:
+      description: It returns successful betslip purchases for admin operations
+      parameters:
+      - description: Search username, phone, email, or betslip title
+        in: query
+        name: q
+        type: string
+      - description: Filter by user ID
+        in: query
+        name: user_id
+        type: string
+      - description: Filter by betslip ID
+        in: query
+        name: betslip_id
+        type: string
+      - description: Filter purchased_at from RFC3339 timestamp
+        in: query
+        name: purchased_from
+        type: string
+      - description: Filter purchased_at to RFC3339 timestamp
+        in: query
+        name: purchased_to
+        type: string
+      - description: Number of records to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of records to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/payments.PurchaseListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List purchases
+      tags:
+      - Admin Payments
+  /purchases/{purchaseID}:
+    get:
+      description: It returns one successful purchase for admin operations
+      parameters:
+      - description: Purchase ID
+        in: path
+        name: purchaseID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/payments.PurchaseEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get purchase
+      tags:
+      - Admin Payments
+  /tipster-payouts/{payoutID}/cancel:
+    post:
+      description: It cancels a pending payout and returns its earnings to available
+      parameters:
+      - description: Payout ID
+        in: path
+        name: payoutID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.PayoutEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Cancel tipster payout
+      tags:
+      - Admin Tipsters
+  /tipster-payouts/{payoutID}/paid:
+    post:
+      description: It manually marks a pending payout as paid and moves its earnings
+        to paid
+      parameters:
+      - description: Payout ID
+        in: path
+        name: payoutID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.PayoutEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Mark tipster payout paid
+      tags:
+      - Admin Tipsters
+  /tipsters:
+    get:
+      description: It returns tipster profiles for internal admin operations
+      parameters:
+      - description: Search by display name, category, username, phone, or email
+        in: query
+        name: q
+        type: string
+      - description: Filter by status
+        in: query
+        name: status
+        type: string
+      - description: Number of tipsters to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of tipsters to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.TipsterListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List tipsters
+      tags:
+      - Admin Tipsters
+    post:
+      consumes:
+      - application/json
+      description: It creates an issued tipster profile for an existing user
+      parameters:
+      - description: Tipster issuance payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/tipsters.CreateTipsterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.TipsterEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Issue tipster profile
+      tags:
+      - Admin Tipsters
+  /tipsters/{userID}:
+    delete:
+      description: It revokes tipster capability without deleting the underlying user
+        account
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.TipsterEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Revoke tipster profile
+      tags:
+      - Admin Tipsters
+    get:
+      description: It returns a single tipster profile for admin operations
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.TipsterEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get tipster profile
+      tags:
+      - Admin Tipsters
+  /tipsters/{userID}/earnings:
+    get:
+      description: It returns internal earning balance totals for one tipster
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.EarningSummaryEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get tipster earnings summary
+      tags:
+      - Admin Tipsters
+  /tipsters/{userID}/earnings/entries:
+    get:
+      description: It returns immutable earning ledger entries for one tipster
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      - description: Number of earnings to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of earnings to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.EarningListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List tipster earnings
+      tags:
+      - Admin Tipsters
+  /tipsters/{userID}/payouts:
+    get:
+      description: It returns payout batches for one tipster
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      - description: Number of payouts to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of payouts to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.PayoutListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List tipster payouts
+      tags:
+      - Admin Tipsters
+    post:
+      description: It groups all available earnings for a tipster into a pending payout
+        batch
+      parameters:
+      - description: Tipster user ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.PayoutEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Create tipster payout
+      tags:
+      - Admin Tipsters
+  /tipsters/{userID}/status:
+    patch:
+      consumes:
+      - application/json
+      description: It updates the status of an issued tipster profile
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      - description: Tipster status payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/tipsters.UpdateTipsterStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipsters.TipsterEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Update tipster status
+      tags:
+      - Admin Tipsters
+  /users:
+    get:
+      description: It returns public product users for internal admin operations
+      parameters:
+      - description: Search by username, phone, or email
+        in: query
+        name: q
+        type: string
+      - description: Filter by status
+        in: query
+        name: status
+        type: string
+      - description: Number of users to return
+        in: query
+        name: limit
+        type: integer
+      - description: Number of users to skip
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.UserListEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: List users
+      tags:
+      - Admin Users
+    post:
+      consumes:
+      - application/json
+      description: It creates a public product user account for internal admin operations
+      parameters:
+      - description: Create user payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/users.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.UserEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Create user
+      tags:
+      - Admin Users
+  /users/{userID}:
+    delete:
+      description: It deletes a public product user for internal admin operations
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.MessageEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Delete user
+      tags:
+      - Admin Users
+    get:
+      description: It returns a single public product user for admin operations
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.UserEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Get user
+      tags:
+      - Admin Users
+    patch:
+      consumes:
+      - application/json
+      description: It updates a public product user for internal admin operations
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: string
+      - description: Update user payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/users.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.UserEnvelope'
+      security:
+      - AdminApiKeyAuth: []
+      summary: Update user
+      tags:
+      - Admin Users
+securityDefinitions:
+  AdminApiKeyAuth:
+    description: Enter `Bearer <access_token>`. Obtain the admin access token from
+      `/auth/login/verify` or `/auth/refresh`.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

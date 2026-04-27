@@ -1,0 +1,3920 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API for Odz, a betting marketplace",
+        "title": "ODZ API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "support@swagger.io"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+    },
+    "basePath": "/api/v1",
+    "paths": {
+        "/auth/email/request-verification": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It sends a verification code to the authenticated user's current email address",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Request email verification code",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.RequestEmailVerificationEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/email/verify": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It verifies the code sent to the authenticated user's current email address",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Verify email code",
+                "parameters": [
+                    {
+                        "description": "Email verification payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.VerifyEmailRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.VerifyEmailEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "description": "It revokes the refresh session represented by the supplied refresh token",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Log out of current session",
+                "parameters": [
+                    {
+                        "description": "Logout payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.LogoutRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/logout-all": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It revokes all active sessions for the authenticated user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Log out of all sessions",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/me": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the currently authenticated user profile from the access token context",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Get current authenticated user",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.AuthMeEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/otp/request": {
+            "post": {
+                "description": "It requests for an OTP for user authentication",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Request for an OTP",
+                "parameters": [
+                    {
+                        "description": "OTP credential",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.RequestOTPRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.RequestOTPEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/otp/verify": {
+            "post": {
+                "description": "It verifies a login OTP and returns an access token plus refresh token. Use the access token in Swagger Authorize as `Bearer \u003caccess_token\u003e`.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Verify OTP and sign in",
+                "parameters": [
+                    {
+                        "description": "OTP verification payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.VerifyOTPRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.AuthResponseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/refresh": {
+            "post": {
+                "description": "It exchanges a valid refresh token for a new access token and rotated refresh token. Use the returned access token in Swagger Authorize as `Bearer \u003caccess_token\u003e`.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Refresh access token",
+                "parameters": [
+                    {
+                        "description": "Refresh token payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.RefreshRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.AuthResponseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "description": "It registers a new user account after signup OTP verification and returns an access token plus refresh token. Use the access token in Swagger Authorize as `Bearer \u003caccess_token\u003e`.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Register account explicitly",
+                "parameters": [
+                    {
+                        "description": "Registration payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.RegisterRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_auth.AuthResponseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips": {
+            "get": {
+                "description": "It returns published, non-expired betslips for public discovery",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "List published betslips",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by title or description",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by bookmaker ID",
+                        "name": "bookmaker_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by tipster user ID",
+                        "name": "tipster_user_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by sport",
+                        "name": "sport",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by risk level",
+                        "name": "risk_level",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of betslips to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of betslips to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.DiscoveryListEnvelope"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates a draft betslip for the authenticated active tipster",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Create draft betslip",
+                "parameters": [
+                    {
+                        "description": "Create betslip payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.CreateBetslipRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/published/{betslipID}": {
+            "get": {
+                "description": "It returns one published betslip. Full details are visible only when the betslip is expired or has been purchased by the authenticated viewer.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Get published betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.DiscoveryEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one betslip owned by the authenticated active tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Get own betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It deletes a draft betslip owned by the authenticated active tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Delete draft betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.MessageEnvelope"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates a draft betslip owned by the authenticated active tipster",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Update draft betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update betslip payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.UpdateBetslipRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}/legs": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It adds a leg to a draft betslip owned by the authenticated active tipster",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Add betslip leg",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Create leg payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.CreateLegRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}/legs/{legID}": {
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It deletes a leg from a draft betslip owned by the authenticated active tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Delete betslip leg",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Leg ID",
+                        "name": "legID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates a leg in a draft betslip owned by the authenticated active tipster",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Update betslip leg",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Leg ID",
+                        "name": "legID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update leg payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.UpdateLegRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}/publish": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It publishes a draft betslip when it has at least one leg, a valid bookmaker, and a future expiry",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Betslips"
+                ],
+                "summary": "Publish betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_betslips.BetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/betslips/{betslipID}/purchase-requests": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates a payment intent for a published, non-expired betslip",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchase Requests"
+                ],
+                "summary": "Create purchase request",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Purchase request payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.CreatePurchaseRequestRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchaseRequestEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/bookmakers": {
+            "get": {
+                "description": "It returns the active bookmaker catalog for marketplace use",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Bookmakers"
+                ],
+                "summary": "List active bookmakers",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by bookmaker name or code",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of bookmakers to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of bookmakers to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_bookmakers.BookmakerListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/healthcheck": {
+            "get": {
+                "description": "It checks if the System is Healthy and API is running (Tests for Availability of the API)",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Operations"
+                ],
+                "summary": "Checks System's Healthy",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/httpbase.JSONResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/payment-callbacks/tembo": {
+            "post": {
+                "description": "It receives TemboPlus payment callbacks and finalizes purchase requests",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Payment Callbacks"
+                ],
+                "summary": "Handle Tembo payment callback",
+                "parameters": [
+                    {
+                        "description": "Tembo webhook payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.TemboWebhookEnvelope"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/httpbase.JSONResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchase-requests": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the authenticated user's purchase requests",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchase Requests"
+                ],
+                "summary": "List purchase requests",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Filter by purchase request status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of purchase requests to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of purchase requests to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchaseRequestListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchase-requests/{purchaseRequestID}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one purchase request owned by the authenticated user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchase Requests"
+                ],
+                "summary": "Get purchase request",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Purchase request ID",
+                        "name": "purchaseRequestID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchaseRequestEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchased-betslips": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the authenticated user's unlocked betslips in a content-first format",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchased Betslips"
+                ],
+                "summary": "List purchased betslips",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Number of purchased betslips to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of purchased betslips to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchasedBetslipListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchased-betslips/{betslipID}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one unlocked betslip owned by the authenticated user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchased Betslips"
+                ],
+                "summary": "Get purchased betslip",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Betslip ID",
+                        "name": "betslipID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchasedBetslipEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchases": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the authenticated user's successful betslip purchases",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchases"
+                ],
+                "summary": "List purchases",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Number of purchases to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of purchases to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchaseListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/purchases/{purchaseID}": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns one successful betslip purchase owned by the authenticated user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Purchases"
+                ],
+                "summary": "Get purchase",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Purchase ID",
+                        "name": "purchaseID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_purchases.PurchaseEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/comments/{commentID}/like": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It likes a comment for the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Like comment",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Comment ID",
+                        "name": "commentID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.MessageEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It removes a comment like for the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Unlike comment",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Comment ID",
+                        "name": "commentID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/feed": {
+            "get": {
+                "description": "It returns published tipster posts. Use following_only=true to show only followed tipsters.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "List social feed",
+                "parameters": [
+                    {
+                        "type": "boolean",
+                        "description": "Show only posts from followed tipsters",
+                        "name": "following_only",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of posts to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of posts to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.PostListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/follows/me": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns tipsters followed by the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "List followed tipsters",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Number of follows to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of follows to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.FollowListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/posts": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates a social post for the authenticated active tipster.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Create tipster post",
+                "parameters": [
+                    {
+                        "description": "Create post payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/social.CreatePostRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.PostEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/posts/{postID}": {
+            "get": {
+                "description": "It returns one published social post.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Get post",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Post ID",
+                        "name": "postID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.PostEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/posts/{postID}/comments": {
+            "get": {
+                "description": "It lists comments for a published post.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "List comments",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Post ID",
+                        "name": "postID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of comments to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of comments to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.CommentListEnvelope"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It creates a comment or reply on a published post.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Create comment",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Post ID",
+                        "name": "postID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Create comment payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/social.CreateCommentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.CommentEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/posts/{postID}/like": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It likes a published post for the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Like post",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Post ID",
+                        "name": "postID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.MessageEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It removes a post like for the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Unlike post",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Post ID",
+                        "name": "postID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/tipsters/{tipsterUserID}/follow": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It follows an active tipster for the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Follow tipster",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "tipsterUserID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.MessageEnvelope"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It removes a tipster follow for the authenticated user.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "Unfollow tipster",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "tipsterUserID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.MessageEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/social/tipsters/{tipsterUserID}/posts": {
+            "get": {
+                "description": "It returns published posts for one active tipster.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Social"
+                ],
+                "summary": "List tipster posts",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "tipsterUserID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of posts to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of posts to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/social.PostListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters": {
+            "get": {
+                "description": "It returns active tipsters for marketplace discovery",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "List public tipsters",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by display name, bio, or category",
+                        "name": "q",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by category slug",
+                        "name": "category_slug",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter by verification badge",
+                        "name": "verified",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of tipsters to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of tipsters to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.PublicProfileListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/me": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the authenticated active tipster profile",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "Get current tipster profile",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.ProfileEnvelope"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates the authenticated active tipster's editable profile fields",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "Update current tipster profile",
+                "parameters": [
+                    {
+                        "description": "Tipster profile update payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.UpdateMeRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.ProfileEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/me/earnings": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the authenticated active tipster's earnings balance summary",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "Get current tipster earnings summary",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.EarningSummaryEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/me/earnings/entries": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns immutable earning ledger entries for the authenticated active tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "List current tipster earnings",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Number of earnings to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of earnings to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.EarningListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/me/payouts": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns payout batches for the authenticated active tipster",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "List current tipster payouts",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Number of payouts to return",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Number of payouts to skip",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.PayoutListEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/me/step-down": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It revokes the authenticated tipster's publishing capability while keeping the underlying user account",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "Step down as a tipster",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.ProfileEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/tipsters/{userID}": {
+            "get": {
+                "description": "It returns one active tipster profile for marketplace discovery",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Tipsters"
+                ],
+                "summary": "Get public tipster profile",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Tipster user ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_tipsters.PublicProfileEnvelope"
+                        }
+                    }
+                }
+            }
+        },
+        "/users/me": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It returns the authenticated user's profile",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get current user profile",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_users.UserEnvelope"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "It updates the authenticated user's basic profile fields",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Update current user profile",
+                "parameters": [
+                    {
+                        "description": "Profile update payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/features_users.UpdateMeRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/features_users.UserEnvelope"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "features_auth.AuthMeEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_auth.AuthMeResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.AuthMeResponse": {
+            "type": "object",
+            "properties": {
+                "access_token_expires_at": {
+                    "type": "string"
+                },
+                "access_token_issued_at": {
+                    "type": "string"
+                },
+                "authenticated": {
+                    "type": "boolean"
+                },
+                "can_access_tipster_features": {
+                    "type": "boolean"
+                },
+                "is_tipster": {
+                    "type": "boolean"
+                },
+                "session_id": {
+                    "type": "string"
+                },
+                "tipster": {
+                    "$ref": "#/definitions/features_auth.AuthenticatedTipster"
+                },
+                "user": {
+                    "$ref": "#/definitions/features_auth.AuthenticatedUser"
+                }
+            }
+        },
+        "features_auth.AuthResponse": {
+            "type": "object",
+            "properties": {
+                "access_token": {
+                    "type": "string"
+                },
+                "access_token_expires_at": {
+                    "type": "string"
+                },
+                "refresh_token": {
+                    "type": "string"
+                },
+                "refresh_token_expires_at": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/features_auth.AuthenticatedUser"
+                }
+            }
+        },
+        "features_auth.AuthResponseEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_auth.AuthResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.AuthenticatedTipster": {
+            "type": "object",
+            "properties": {
+                "bio": {
+                    "type": "string"
+                },
+                "category_slug": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "verified": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "features_auth.AuthenticatedUser": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "phone_verified": {
+                    "type": "boolean"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.LogoutRequest": {
+            "type": "object",
+            "required": [
+                "refresh_token"
+            ],
+            "properties": {
+                "refresh_token": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.MessageEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_auth.MessageResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.OTPPurpose": {
+            "type": "string",
+            "enum": [
+                "login",
+                "signup",
+                "phone_verification"
+            ],
+            "x-enum-varnames": [
+                "PurposeLogin",
+                "PurposeSignup",
+                "PurposePhoneVerification"
+            ]
+        },
+        "features_auth.RefreshRequest": {
+            "type": "object",
+            "required": [
+                "refresh_token"
+            ],
+            "properties": {
+                "refresh_token": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.RegisterRequest": {
+            "type": "object",
+            "required": [
+                "code",
+                "phone_number",
+                "username"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "minLength": 3
+                }
+            }
+        },
+        "features_auth.RequestEmailVerificationEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_auth.RequestEmailVerificationResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.RequestEmailVerificationResponse": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.RequestOTPEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_auth.RequestOTPResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.RequestOTPRequest": {
+            "type": "object",
+            "required": [
+                "phone_number",
+                "purpose"
+            ],
+            "properties": {
+                "phone_number": {
+                    "type": "string"
+                },
+                "purpose": {
+                    "enum": [
+                        "login",
+                        "signup",
+                        "phone_verification"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/features_auth.OTPPurpose"
+                        }
+                    ]
+                }
+            }
+        },
+        "features_auth.RequestOTPResponse": {
+            "type": "object",
+            "properties": {
+                "expires_at": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.VerifyEmailEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_auth.VerifyEmailResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.VerifyEmailRequest": {
+            "type": "object",
+            "required": [
+                "code"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.VerifyEmailResponse": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_auth.VerifyOTPRequest": {
+            "type": "object",
+            "required": [
+                "code",
+                "phone_number"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.BetslipEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_betslips.BetslipResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.BetslipResponse": {
+            "type": "object",
+            "properties": {
+                "bookmaker_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "legs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_betslips.LegResponse"
+                    }
+                },
+                "published_at": {
+                    "type": "string"
+                },
+                "risk_level": {
+                    "type": "string"
+                },
+                "sport": {
+                    "type": "string"
+                },
+                "stake_price": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "total_odds": {
+                    "type": "number"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.CreateBetslipRequest": {
+            "type": "object",
+            "required": [
+                "bookmaker_id",
+                "expires_at",
+                "risk_level",
+                "sport",
+                "title",
+                "total_odds"
+            ],
+            "properties": {
+                "bookmaker_id": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "risk_level": {
+                    "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/features_betslips.RiskLevel"
+                        }
+                    ]
+                },
+                "sport": {
+                    "type": "string",
+                    "maxLength": 50
+                },
+                "stake_price": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "title": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "minLength": 3
+                },
+                "total_odds": {
+                    "type": "number"
+                }
+            }
+        },
+        "features_betslips.CreateLegRequest": {
+            "type": "object",
+            "required": [
+                "event_name",
+                "market_type",
+                "odds",
+                "position",
+                "selection"
+            ],
+            "properties": {
+                "event_name": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "event_starts_at": {
+                    "type": "string"
+                },
+                "market_type": {
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "odds": {
+                    "type": "number"
+                },
+                "position": {
+                    "type": "integer"
+                },
+                "selection": {
+                    "type": "string",
+                    "maxLength": 255
+                }
+            }
+        },
+        "features_betslips.DiscoveryBetslipResponse": {
+            "type": "object",
+            "properties": {
+                "bookmaker": {
+                    "$ref": "#/definitions/features_betslips.DiscoveryBookmakerResponse"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_expired": {
+                    "type": "boolean"
+                },
+                "is_locked": {
+                    "type": "boolean"
+                },
+                "is_purchased": {
+                    "type": "boolean"
+                },
+                "legs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_betslips.LegResponse"
+                    }
+                },
+                "published_at": {
+                    "type": "string"
+                },
+                "risk_level": {
+                    "type": "string"
+                },
+                "sport": {
+                    "type": "string"
+                },
+                "stake_price": {
+                    "type": "number"
+                },
+                "tipster": {
+                    "$ref": "#/definitions/features_betslips.DiscoveryTipsterResponse"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "total_odds": {
+                    "type": "number"
+                }
+            }
+        },
+        "features_betslips.DiscoveryBookmakerResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.DiscoveryEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_betslips.DiscoveryBetslipResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.DiscoveryListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_betslips.DiscoveryListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.DiscoveryListResponse": {
+            "type": "object",
+            "properties": {
+                "betslips": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_betslips.DiscoveryBetslipResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/features_betslips.Pagination"
+                }
+            }
+        },
+        "features_betslips.DiscoveryTipsterResponse": {
+            "type": "object",
+            "properties": {
+                "display_name": {
+                    "type": "string"
+                },
+                "performance": {
+                    "$ref": "#/definitions/features_betslips.TipsterPerformanceResponse"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.LegResponse": {
+            "type": "object",
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "event_name": {
+                    "type": "string"
+                },
+                "event_starts_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "market_type": {
+                    "type": "string"
+                },
+                "odds": {
+                    "type": "number"
+                },
+                "position": {
+                    "type": "integer"
+                },
+                "selection": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.MessageEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_betslips.MessageResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_betslips.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "features_betslips.RiskLevel": {
+            "type": "string",
+            "enum": [
+                "low",
+                "medium",
+                "high"
+            ],
+            "x-enum-varnames": [
+                "RiskLow",
+                "RiskMedium",
+                "RiskHigh"
+            ]
+        },
+        "features_betslips.TipsterPerformanceResponse": {
+            "type": "object",
+            "properties": {
+                "average_odds": {
+                    "type": "number"
+                },
+                "betslip_win_rate": {
+                    "type": "number"
+                },
+                "leg_win_rate": {
+                    "type": "number"
+                },
+                "lost_betslips": {
+                    "type": "integer"
+                },
+                "lost_legs": {
+                    "type": "integer"
+                },
+                "published_betslips": {
+                    "type": "integer"
+                },
+                "recent_form": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "settled_betslips": {
+                    "type": "integer"
+                },
+                "settled_legs": {
+                    "type": "integer"
+                },
+                "void_betslips": {
+                    "type": "integer"
+                },
+                "void_legs": {
+                    "type": "integer"
+                },
+                "won_betslips": {
+                    "type": "integer"
+                },
+                "won_legs": {
+                    "type": "integer"
+                }
+            }
+        },
+        "features_betslips.UpdateBetslipRequest": {
+            "type": "object",
+            "properties": {
+                "bookmaker_id": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "risk_level": {
+                    "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/features_betslips.RiskLevel"
+                        }
+                    ]
+                },
+                "sport": {
+                    "type": "string",
+                    "maxLength": 50
+                },
+                "stake_price": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "title": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "minLength": 3
+                },
+                "total_odds": {
+                    "type": "number"
+                }
+            }
+        },
+        "features_betslips.UpdateLegRequest": {
+            "type": "object",
+            "properties": {
+                "event_name": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "event_starts_at": {
+                    "type": "string"
+                },
+                "market_type": {
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "odds": {
+                    "type": "number"
+                },
+                "position": {
+                    "type": "integer"
+                },
+                "selection": {
+                    "type": "string",
+                    "maxLength": 255
+                }
+            }
+        },
+        "features_bookmakers.BookmakerListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_bookmakers.BookmakerListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_bookmakers.BookmakerListResponse": {
+            "type": "object",
+            "properties": {
+                "bookmakers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_bookmakers.BookmakerResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/features_bookmakers.Pagination"
+                }
+            }
+        },
+        "features_bookmakers.BookmakerResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_active": {
+                    "type": "boolean"
+                },
+                "logo_url": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "website_url": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_bookmakers.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "features_purchases.CreatePurchaseRequestRequest": {
+            "type": "object",
+            "required": [
+                "mno",
+                "phone_number"
+            ],
+            "properties": {
+                "mno": {
+                    "enum": [
+                        "vodacom",
+                        "airtel",
+                        "yas",
+                        "halotel"
+                    ],
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/features_purchases.MNO"
+                        }
+                    ]
+                },
+                "phone_number": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 10
+                }
+            }
+        },
+        "features_purchases.MNO": {
+            "type": "string",
+            "enum": [
+                "vodacom",
+                "airtel",
+                "yas",
+                "halotel"
+            ],
+            "x-enum-varnames": [
+                "MNOVodacom",
+                "MNOAirtel",
+                "MNOYas",
+                "MNOHalotel"
+            ]
+        },
+        "features_purchases.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "features_purchases.PurchaseEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_purchases.PurchaseResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchaseListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_purchases.PurchaseListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchaseListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/features_purchases.Pagination"
+                },
+                "purchases": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_purchases.PurchaseResponse"
+                    }
+                }
+            }
+        },
+        "features_purchases.PurchaseRequestEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_purchases.PurchaseRequestResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchaseRequestListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_purchases.PurchaseRequestListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchaseRequestListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/features_purchases.Pagination"
+                },
+                "purchase_requests": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_purchases.PurchaseRequestResponse"
+                    }
+                }
+            }
+        },
+        "features_purchases.PurchaseRequestResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "betslip_id": {
+                    "type": "string"
+                },
+                "confirmed_at": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "failed_at": {
+                    "type": "string"
+                },
+                "failure_reason": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "mno": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "provider_reference": {
+                    "type": "string"
+                },
+                "provider_transaction_id": {
+                    "type": "string"
+                },
+                "requested_at": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchaseResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "betslip": {
+                    "$ref": "#/definitions/features_purchases.PurchasedBetslipResponse"
+                },
+                "betslip_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "purchase_request_id": {
+                    "type": "string"
+                },
+                "purchased_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchasedBetslipEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_purchases.PurchasedBetslipResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchasedBetslipListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_purchases.PurchasedBetslipListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.PurchasedBetslipListResponse": {
+            "type": "object",
+            "properties": {
+                "betslips": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_purchases.PurchasedBetslipResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/features_purchases.Pagination"
+                }
+            }
+        },
+        "features_purchases.PurchasedBetslipResponse": {
+            "type": "object",
+            "properties": {
+                "bookmaker_code": {
+                    "type": "string"
+                },
+                "bookmaker_id": {
+                    "type": "string"
+                },
+                "bookmaker_name": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "expires_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_expired": {
+                    "type": "boolean"
+                },
+                "legs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_purchases.PurchasedLegResponse"
+                    }
+                },
+                "published_at": {
+                    "type": "string"
+                },
+                "risk_level": {
+                    "type": "string"
+                },
+                "sport": {
+                    "type": "string"
+                },
+                "stake_price": {
+                    "type": "number"
+                },
+                "tipster_display_name": {
+                    "type": "string"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "total_odds": {
+                    "type": "number"
+                }
+            }
+        },
+        "features_purchases.PurchasedLegResponse": {
+            "type": "object",
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "event_name": {
+                    "type": "string"
+                },
+                "event_starts_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "market_type": {
+                    "type": "string"
+                },
+                "odds": {
+                    "type": "number"
+                },
+                "position": {
+                    "type": "integer"
+                },
+                "selection": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_purchases.TemboWebhookEnvelope": {
+            "type": "object",
+            "properties": {
+                "payload": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "signature": {
+                    "type": "string"
+                },
+                "timestamp": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.EarningEntryResponse": {
+            "type": "object",
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "betslip_title": {
+                    "type": "string"
+                },
+                "buyer_user_id": {
+                    "type": "string"
+                },
+                "buyer_username": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "earned_at": {
+                    "type": "string"
+                },
+                "gross_amount": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "platform_fee_amount": {
+                    "type": "number"
+                },
+                "purchase_id": {
+                    "type": "string"
+                },
+                "purchase_request_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster_amount": {
+                    "type": "number"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.EarningListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_tipsters.EarningListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.EarningListResponse": {
+            "type": "object",
+            "properties": {
+                "earnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_tipsters.EarningEntryResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/features_tipsters.Pagination"
+                }
+            }
+        },
+        "features_tipsters.EarningSummaryEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_tipsters.EarningSummaryResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.EarningSummaryResponse": {
+            "type": "object",
+            "properties": {
+                "available_balance": {
+                    "type": "number"
+                },
+                "available_entries": {
+                    "type": "integer"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "paid_amount": {
+                    "type": "number"
+                },
+                "paid_entries": {
+                    "type": "integer"
+                },
+                "pending_payout_amount": {
+                    "type": "number"
+                },
+                "pending_payout_entries": {
+                    "type": "integer"
+                },
+                "platform_fees": {
+                    "type": "number"
+                },
+                "reversed_amount": {
+                    "type": "number"
+                },
+                "reversed_entries": {
+                    "type": "integer"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "total_earned": {
+                    "type": "number"
+                },
+                "total_gross": {
+                    "type": "number"
+                }
+            }
+        },
+        "features_tipsters.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "features_tipsters.PayoutListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_tipsters.PayoutListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.PayoutListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/features_tipsters.Pagination"
+                },
+                "payouts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_tipsters.PayoutResponse"
+                    }
+                }
+            }
+        },
+        "features_tipsters.PayoutResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "earning_count": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "paid_at": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.PerformanceResponse": {
+            "type": "object",
+            "properties": {
+                "average_odds": {
+                    "type": "number"
+                },
+                "betslip_win_rate": {
+                    "type": "number"
+                },
+                "leg_win_rate": {
+                    "type": "number"
+                },
+                "lost_betslips": {
+                    "type": "integer"
+                },
+                "lost_legs": {
+                    "type": "integer"
+                },
+                "published_betslips": {
+                    "type": "integer"
+                },
+                "recent_form": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "settled_betslips": {
+                    "type": "integer"
+                },
+                "settled_legs": {
+                    "type": "integer"
+                },
+                "void_betslips": {
+                    "type": "integer"
+                },
+                "void_legs": {
+                    "type": "integer"
+                },
+                "won_betslips": {
+                    "type": "integer"
+                },
+                "won_legs": {
+                    "type": "integer"
+                }
+            }
+        },
+        "features_tipsters.ProfileEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_tipsters.ProfileResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.ProfileResponse": {
+            "type": "object",
+            "properties": {
+                "bio": {
+                    "type": "string"
+                },
+                "category_slug": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "performance": {
+                    "$ref": "#/definitions/features_tipsters.PerformanceResponse"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "verified": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "features_tipsters.PublicProfileEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_tipsters.PublicProfileResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.PublicProfileListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_tipsters.PublicProfileListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_tipsters.PublicProfileListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/features_tipsters.Pagination"
+                },
+                "tipsters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/features_tipsters.PublicProfileResponse"
+                    }
+                }
+            }
+        },
+        "features_tipsters.PublicProfileResponse": {
+            "type": "object",
+            "properties": {
+                "bio": {
+                    "type": "string"
+                },
+                "category_slug": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "performance": {
+                    "$ref": "#/definitions/features_tipsters.PerformanceResponse"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "verified": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "features_tipsters.UpdateMeRequest": {
+            "type": "object",
+            "properties": {
+                "bio": {
+                    "type": "string",
+                    "maxLength": 500
+                },
+                "category_slug": {
+                    "type": "string",
+                    "maxLength": 50
+                },
+                "display_name": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 3
+                }
+            }
+        },
+        "features_users.UpdateMeRequest": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string",
+                    "maxLength": 255
+                },
+                "username": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "minLength": 3
+                }
+            }
+        },
+        "features_users.UserEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/features_users.UserResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "features_users.UserResponse": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "phone_verified": {
+                    "type": "boolean"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "httpbase.JSONResponse": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.CommentEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/social.CommentResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.CommentListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/social.CommentListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.CommentListResponse": {
+            "type": "object",
+            "properties": {
+                "comments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/social.CommentResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/social.Pagination"
+                }
+            }
+        },
+        "social.CommentResponse": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "like_count": {
+                    "type": "integer"
+                },
+                "liked_by_viewer": {
+                    "type": "boolean"
+                },
+                "parent_id": {
+                    "type": "string"
+                },
+                "post_id": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/social.CommentUserResponse"
+                }
+            }
+        },
+        "social.CommentUserResponse": {
+            "type": "object",
+            "properties": {
+                "avatar_url": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.CreateCommentRequest": {
+            "type": "object",
+            "required": [
+                "content"
+            ],
+            "properties": {
+                "content": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "minLength": 1
+                },
+                "parent_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.CreatePostRequest": {
+            "type": "object",
+            "required": [
+                "content"
+            ],
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "minLength": 1
+                },
+                "image_url": {
+                    "type": "string",
+                    "maxLength": 1000
+                },
+                "post_type": {
+                    "type": "string",
+                    "enum": [
+                        "general",
+                        "tip"
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "published"
+                    ]
+                }
+            }
+        },
+        "social.FollowListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/social.FollowListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.FollowListResponse": {
+            "type": "object",
+            "properties": {
+                "follows": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/social.FollowResponse"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/social.Pagination"
+                }
+            }
+        },
+        "social.FollowResponse": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "display_name": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "tipster_user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.MessageEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/social.MessageResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.Pagination": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "social.PostEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/social.PostResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.PostListEnvelope": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/social.PostListResponse"
+                },
+                "error": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.PostListResponse": {
+            "type": "object",
+            "properties": {
+                "pagination": {
+                    "$ref": "#/definitions/social.Pagination"
+                },
+                "posts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/social.PostResponse"
+                    }
+                }
+            }
+        },
+        "social.PostResponse": {
+            "type": "object",
+            "properties": {
+                "betslip_id": {
+                    "type": "string"
+                },
+                "comment_count": {
+                    "type": "integer"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image_url": {
+                    "type": "string"
+                },
+                "like_count": {
+                    "type": "integer"
+                },
+                "liked_by_viewer": {
+                    "type": "boolean"
+                },
+                "post_type": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "tipster": {
+                    "$ref": "#/definitions/social.TipsterSummaryResponse"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "social.TipsterSummaryResponse": {
+            "type": "object",
+            "properties": {
+                "display_name": {
+                    "type": "string"
+                },
+                "is_following": {
+                    "type": "boolean"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "description": "Enter `Bearer \u003caccess_token\u003e`. Obtain the access token from `/auth/otp/verify`, `/auth/register`, or `/auth/refresh`.",
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}
